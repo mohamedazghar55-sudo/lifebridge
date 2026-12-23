@@ -7,21 +7,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f7fb;
+      --bg: #f6f8fb;
       --surface: #ffffff;
       --surface-alt: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --red: #dc2626;
-      --red-soft: #fef2f2;
+      --border: #e5e9f0;
+      --crimson: #e11d48;
+      --crimson-soft: #fff1f2;
       --amber: #d97706;
       --amber-soft: #fffbeb;
-      --teal: #0f766e;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
       --teal-soft: #f0fdfa;
       --green: #16a34a;
-      --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-      --radius: 18px;
+      --slate: #263345;
+      --shadow-card: 0 6px 20px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
+      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -36,7 +38,7 @@
 
     .app-shell {
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       min-height: 100vh;
       background: var(--bg);
       display: flex;
@@ -61,88 +63,58 @@
 
     .auth-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 390px;
       background: var(--surface);
       border-radius: 24px;
-      padding: 24px 20px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
+      padding: 26px 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.09);
       border: 1px solid var(--border);
-    }
-
-    .auth-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--red), #ef4444);
-      color: #fff;
-      font-weight: 800;
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.28);
     }
 
     /* Top Header */
     .topbar {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      padding: 12px 16px;
+      background: #ffffff;
+      padding: 14px 16px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.7);
       position: sticky;
       top: 0;
       z-index: 20;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-logo-svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand-text h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; color: var(--text); line-height: 1.1; }
+    .brand-text span { font-size: 11px; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
 
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--red), #ef4444);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
-      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
-    }
-
-    .brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
-    .brand-text span { font-size: 10.5px; color: var(--teal); font-weight: 600; display: block; margin-top: -1px; }
-
-    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
 
     .bell-btn {
       position: relative;
       width: 36px;
       height: 36px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border-radius: 50%;
+      border: none;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
       cursor: pointer;
+      color: var(--text);
     }
     .bell-badge {
       position: absolute;
-      top: -4px;
-      right: -4px;
+      top: 2px;
+      right: 2px;
       min-width: 17px;
       height: 17px;
       border-radius: 999px;
-      background: var(--red);
+      background: var(--crimson);
       color: #fff;
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -153,8 +125,8 @@
     .avatar-btn {
       width: 36px;
       height: 36px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
       background: #e2e8f0;
       overflow: hidden;
       cursor: pointer;
@@ -167,181 +139,284 @@
     }
     .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Content Area */
+    /* Content */
     .content {
       flex: 1;
-      padding: 14px 14px 88px;
+      padding: 14px 14px 96px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
     }
 
-    .view { display: none; flex-direction: column; gap: 12px; }
+    .view { display: none; flex-direction: column; gap: 13px; }
     .view.active { display: flex; }
 
-    /* Modern White Cards */
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 15px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .card-title { font-size: 14px; font-weight: 700; color: var(--text); }
-    .card-sub { font-size: 11px; color: var(--muted); }
-
-    /* Top CTA Banner: Create Group / Org / NGO / Trust */
+    /* Dark Slate CTA Banner */
     .org-cta-banner {
-      background: linear-gradient(135deg, #0f172a, #1e293b);
+      background: linear-gradient(135deg, #273549 0%, #1e293b 100%);
       color: #fff;
-      border-radius: var(--radius);
-      padding: 14px 15px;
+      border-radius: 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.35);
+      gap: 10px;
+      box-shadow: 0 10px 22px -8px rgba(15, 23, 42, 0.35);
       cursor: pointer;
     }
-    .org-cta-left { display: flex; align-items: center; gap: 11px; }
+    .org-cta-left { display: flex; align-items: center; gap: 12px; }
     .org-cta-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
       flex-shrink: 0;
     }
-    .org-cta-text h3 { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
-    .org-cta-text p { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .org-cta-text h3 { font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: -0.2px; }
     .org-cta-btn {
-      background: #0d9488;
+      background: var(--teal);
       color: #fff;
       border: none;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 11.5px;
-      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
 
-    /* Modern Elevated SOS Action Cards (No Heavy Color Blocks) */
-    .sos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    /* EXACT 2-COLUMN TACTILE SOS CARDS */
+    .sos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .sos-modern-card {
+    .sos-card {
       background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px 13px;
-      text-align: left;
-      cursor: pointer;
-      box-shadow: var(--shadow);
+      padding: 18px 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: transform 0.12s ease, border-color 0.2s;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease;
       position: relative;
-      overflow: hidden;
     }
-    .sos-modern-card:active { transform: scale(0.97); }
-    .sos-modern-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-    }
-    .sos-critical-card::before { background: var(--red); }
-    .sos-safety-card::before { background: var(--amber); }
+    .sos-card:active { transform: scale(0.96); }
 
-    .sos-icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+    .sos-critical-card {
+      border: 1.5px solid #fda4af;
+      box-shadow: 0 8px 24px -8px rgba(225, 29, 72, 0.18), var(--shadow-card);
+    }
+    .sos-safety-card {
+      border: 1px solid var(--border);
+    }
+
+    .sos-card-head h3 {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+    .sos-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* Glowing Tactile Circle Buttons */
+    .sos-circle-wrap {
+      padding: 10px;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 19px;
     }
-    .sos-critical-card .sos-icon-box { background: var(--red-soft); color: var(--red); }
-    .sos-safety-card .sos-icon-box { background: var(--amber-soft); color: var(--amber); }
-
-    .sos-tag {
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
+    .sos-critical-wrap {
+      background: radial-gradient(circle, rgba(225, 29, 72, 0.22) 0%, rgba(225, 29, 72, 0.06) 65%, transparent 100%);
+      animation: pulseRed 2.2s infinite ease-in-out;
     }
-    .sos-critical-card .sos-tag { color: var(--red); }
-    .sos-safety-card .sos-tag { color: var(--amber); }
+    .sos-safety-wrap {
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.2) 0%, rgba(217, 119, 6, 0.06) 65%, transparent 100%);
+    }
+    @keyframes pulseRed {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
 
-    .sos-modern-card h3 { font-size: 15px; font-weight: 800; color: var(--text); margin-top: 2px; }
-    .sos-modern-card p { font-size: 11px; color: var(--muted); line-height: 1.35; }
+    .sos-circle-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+    .sos-critical-btn {
+      background: linear-gradient(145deg, #f43f5e, #e11d48);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.38);
+    }
+    .sos-safety-btn {
+      background: linear-gradient(145deg, #f59e0b, #d97706);
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.34);
+    }
 
-    /* Patient Details Trigger Card */
+    .sos-card-foot {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    /* Dashed Add Patient Details Card */
     .patient-trigger-card {
       background: var(--surface);
       border: 1.5px dashed #cbd5e1;
-      border-radius: var(--radius);
-      padding: 13px 14px;
+      border-radius: 18px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
-      box-shadow: var(--shadow);
     }
     .patient-trigger-card.filled {
       border-style: solid;
       border-color: var(--teal);
       background: var(--teal-soft);
     }
-    .pt-left { display: flex; align-items: center; gap: 11px; }
+    .pt-left { display: flex; align-items: center; gap: 12px; }
     .pt-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: var(--red-soft);
-      color: var(--red);
+      width: 34px;
+      height: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      font-weight: 800;
+      color: var(--crimson);
       flex-shrink: 0;
+      font-weight: 800;
+      font-size: 13px;
     }
     .patient-trigger-card.filled .pt-icon {
       background: var(--teal);
       color: #fff;
-      font-size: 13px;
+      border-radius: 10px;
     }
-    .pt-text h4 { font-size: 13.5px; font-weight: 700; color: var(--text); }
-    .pt-text p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pt-text h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+    .pt-text p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .pt-action {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--teal);
       background: #fff;
-      border: 1px solid var(--border);
-      padding: 6px 11px;
-      border-radius: 10px;
+      border: 1.5px solid #99f6e4;
+      padding: 6px 14px;
+      border-radius: 999px;
       white-space: nowrap;
     }
 
+    /* White Elevated Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border);
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .card-title { font-size: 15.5px; font-weight: 700; color: var(--text); }
+    .card-sub { font-size: 11.5px; color: var(--muted); }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      text-decoration: none;
+    }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:active { background: var(--teal-dark); }
+    .btn-danger { background: var(--crimson); color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 12px; font-size: 11.5px; border-radius: 10px; width: auto; }
+
+    /* Donor Result Cards (Exact Image Style) */
+    .list-stack { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .donor-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .donor-top { display: flex; align-items: center; gap: 11px; }
+    .donor-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .donor-info h4 { font-size: 14px; font-weight: 700; color: var(--text); }
+    .donor-info .phone-line { font-size: 12.5px; color: var(--muted); font-weight: 500; margin-top: 1px; }
+    .donor-meta { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tag-teal { background: #e0f2fe; color: #0369a1; }
+    .tag-green { background: #dcfce7; color: #166534; }
+    .tag-red { background: var(--crimson-soft); color: var(--crimson); }
+
+    .donor-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .action-pill {
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .call-pill { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .wa-pill { background: #16a34a; color: #fff; }
+
     /* Forms & Inputs */
     label.field-label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -352,143 +427,52 @@
       color: var(--text);
       outline: none;
       margin-bottom: 9px;
-      transition: border-color 0.15s, background 0.15s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--teal); background: #fff; }
-
+    input:focus, select:focus { border-color: var(--teal); background: #fff; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row-phone { display: grid; grid-template-columns: 105px 1fr; gap: 8px; }
-
+    .row-phone { display: grid; grid-template-columns: 102px 1fr; gap: 8px; }
     .section-divider {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      color: var(--teal);
-      margin: 10px 0 8px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--border);
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
+      color: var(--teal); margin: 10px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border);
     }
-
-    /* Buttons */
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      text-decoration: none;
-    }
-    .btn-primary { background: var(--teal); color: #fff; }
-    .btn-danger { background: var(--red); color: #fff; }
-    .btn-dark { background: #0f172a; color: #fff; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 7px 11px; font-size: 11px; border-radius: 10px; width: auto; }
 
     /* Yes/No Toggle Rows */
     .yn-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; }
     .yn-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 8px 10px;
-      gap: 8px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px 10px; gap: 8px;
     }
     .yn-row span { font-size: 11.5px; font-weight: 600; color: var(--text); }
-    .yn-row.highlight { background: var(--red-soft); border-color: #fecaca; }
-    .yn-row.highlight span { color: #b91c1c; }
+    .yn-row.highlight { background: var(--crimson-soft); border-color: #fecdd3; }
+    .yn-row.highlight span { color: var(--crimson); }
     .yn-toggle { display: flex; gap: 4px; flex-shrink: 0; }
     .yn-toggle input { display: none; }
     .yn-toggle label {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--muted);
-      cursor: pointer;
+      font-size: 10.5px; font-weight: 700; padding: 4px 9px; border-radius: 8px;
+      border: 1px solid var(--border); background: #fff; color: var(--muted); cursor: pointer;
     }
     .yn-toggle input:checked + label.yes-lbl { background: var(--green); color: #fff; border-color: var(--green); }
     .yn-toggle input:checked + label.no-lbl { background: #64748b; color: #fff; border-color: #64748b; }
 
-    /* Results & Lists */
-    .list-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-    .donor-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    /* Contacts / Alerts / Switch */
     .item-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px;
+      padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .item-main h4 { font-size: 13px; font-weight: 700; color: var(--text); }
-    .item-main p { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-    .phone-line { font-size: 12px; font-weight: 700; color: var(--text); margin-top: 3px; }
-
-    .tag {
-      display: inline-block;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-right: 4px;
-      margin-bottom: 3px;
-    }
-    .tag-red { background: var(--red-soft); color: var(--red); }
-    .tag-teal { background: var(--teal-soft); color: var(--teal); }
-    .tag-amber { background: var(--amber-soft); color: var(--amber); }
-    .tag-green { background: #dcfce7; color: #166534; }
-
-    .donor-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .action-pill {
-      padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-    .call-pill { background: #dcfce7; color: #166534; }
-    .wa-pill { background: #16a34a; color: #fff; }
-
+    .item-card h4 { font-size: 13.5px; font-weight: 700; }
+    .item-card p { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
     .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
     .icon-btn {
       width: 34px; height: 34px; border-radius: 10px; border: none;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 13px; cursor: pointer; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none;
     }
     .call-btn { background: #dcfce7; color: #166534; }
     .del-btn { background: #fee2e2; color: #b91c1c; }
 
-    /* Switch */
     .switch-row {
       display: flex; align-items: center; justify-content: space-between;
-      background: var(--teal-soft); border: 1px solid #99f6e4;
-      border-radius: 14px; padding: 12px;
+      background: var(--teal-soft); border: 1px solid #99f6e4; border-radius: 14px; padding: 12px;
     }
     .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
@@ -500,41 +484,48 @@
     input:checked + .slider { background: var(--green); }
     input:checked + .slider:before { transform: translateX(22px); }
 
-    /* Alert Card */
-    .alert-card {
-      background: var(--red-soft); border: 1px solid #fecaca;
-      border-radius: 14px; padding: 12px;
-    }
-    .alert-card h4 { color: #b91c1c; font-size: 13px; font-weight: 800; }
-    .alert-card p { font-size: 11px; color: #7f1d1d; margin: 4px 0 8px; line-height: 1.4; }
+    .alert-card { background: var(--crimson-soft); border: 1px solid #fecdd3; border-radius: 14px; padding: 12px; }
+    .alert-card h4 { color: var(--crimson); font-size: 13px; font-weight: 800; }
+    .alert-card p { font-size: 11.5px; color: #881337; margin: 4px 0 8px; line-height: 1.4; }
     .alert-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    /* Bottom Navigation */
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 12px; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 6px;
+    }
+    .menu-item.danger { color: var(--crimson); background: var(--crimson-soft); border-color: #fecdd3; }
+
+    /* Bottom Navigation Bar (Frosted Floating Style) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 10px;
+      padding: 10px 6px 10px;
       z-index: 25;
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.05);
     }
     .nav-btn {
       background: none; border: none;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      font-size: 10.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+      font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer;
     }
-    .nav-btn.active { color: var(--red); }
-    .nav-icon { font-size: 18px; }
+    .nav-btn.active { color: var(--crimson); }
+    .nav-dot { width: 5px; height: 5px; border-radius: 50%; background: transparent; margin-top: 1px; }
+    .nav-btn.active .nav-dot { background: var(--crimson); }
 
     /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(15, 23, 42, 0.58);
       backdrop-filter: blur(4px);
       display: none; align-items: center; justify-content: center;
       z-index: 100; padding: 16px;
@@ -542,31 +533,20 @@
     .modal-backdrop.open { display: flex; }
     .modal-box {
       background: var(--surface); width: 100%; max-width: 400px;
-      border-radius: 22px; padding: 20px;
+      border-radius: 24px; padding: 20px;
       box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
       max-height: 90vh; overflow-y: auto;
     }
-
     .pin-display {
       font-size: 28px; font-weight: 800; letter-spacing: 6px;
-      text-align: center; background: var(--red-soft); color: var(--red);
-      border: 2px dashed #f87171; border-radius: 14px;
+      text-align: center; background: var(--crimson-soft); color: var(--crimson);
+      border: 2px dashed #fb7185; border-radius: 14px;
       padding: 12px; margin: 12px 0; user-select: none;
     }
-    .pin-display.teal-pin {
-      color: var(--teal); background: var(--teal-soft); border-color: #2dd4bf;
-    }
-
-    .menu-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 11px 12px; background: var(--surface-alt);
-      border: 1px solid var(--border); border-radius: 12px;
-      font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 6px;
-    }
-    .menu-item.danger { color: var(--red); background: var(--red-soft); border-color: #fecaca; }
+    .pin-display.teal-pin { color: var(--teal); background: var(--teal-soft); border-color: #2dd4bf; }
 
     .toast {
-      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
       background: #0f172a; color: #fff; font-size: 12px; font-weight: 600;
       padding: 9px 16px; border-radius: 999px; z-index: 400;
       display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
@@ -577,17 +557,21 @@
 </head>
 <body>
 
-  <!-- TESTING LOGIN / REGISTER SCREEN (AUTO 6-DIGIT PIN) -->
+  <!-- TESTING LOGIN SCREEN (AUTO 6-DIGIT PIN) -->
   <div class="auth-screen" id="authScreen">
     <div class="auth-card">
-      <div class="auth-logo">LB</div>
-      <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">Welcome to LifeBridge</h2>
-      <p style="font-size:12px;color:var(--muted);margin:4px 0 16px;">Enter your name & phone number to get a 6-digit login PIN (Testing mode — no SMS required).</p>
+      <div style="margin-bottom:14px;">
+        <svg width="46" height="46" viewBox="0 0 40 40" fill="none">
+          <path d="M16 4h8v12h12v8H24v12h-8V24H4v-8h12V4z" fill="#e11d48"/>
+          <path d="M7 20h6l2.5-6 4 12 2.5-6h11" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 style="font-size:21px;font-weight:800;letter-spacing:-0.4px;">Welcome to LifeBridge</h2>
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 18px;">Enter your name & phone number to get a 6-digit login PIN (Testing mode — no SMS required).</p>
 
       <div id="authStep1">
         <label class="field-label">Full Name *</label>
         <input type="text" id="loginName" placeholder="e.g., Mohamed Azghar" />
-
         <label class="field-label">Phone Number with Country Code *</label>
         <div class="row-phone">
           <select id="loginCountryCode">
@@ -598,7 +582,7 @@
           </select>
           <input type="tel" id="loginPhone" placeholder="9019855690" />
         </div>
-        <button class="btn btn-primary" style="margin-top:6px;" onclick="generateLoginPin()">Generate 6-Digit PIN & Continue</button>
+        <button class="btn btn-teal" style="margin-top:6px;" onclick="generateLoginPin()">Generate 6-Digit PIN & Continue</button>
       </div>
 
       <div id="authStep2" style="display:none;">
@@ -608,7 +592,7 @@
         <input type="text" id="loginPinInput" maxlength="6" inputmode="numeric" placeholder="••••••" style="text-align:center;font-size:20px;font-weight:800;letter-spacing:6px;" />
         <div class="row-2" style="margin-top:4px;">
           <button class="btn btn-outline" onclick="backToAuthStep1()">Back</button>
-          <button class="btn btn-primary" onclick="verifyLoginPin()">Verify & Login</button>
+          <button class="btn btn-teal" onclick="verifyLoginPin()">Verify & Login</button>
         </div>
       </div>
     </div>
@@ -618,7 +602,10 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-icon">LB</div>
+        <svg class="brand-logo-svg" viewBox="0 0 40 40" fill="none">
+          <path d="M15.5 3h9v12.5H37v9H24.5V37h-9V24.5H3v-9h12.5V3z" fill="#e11d48"/>
+          <path d="M5 20h7.5l2.5-6.5 4.5 13 3-6.5H35" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
         <div class="brand-text">
           <h1>LifeBridge</h1>
           <span>Emergency SOS & Blood Network</span>
@@ -626,7 +613,10 @@
       </div>
       <div class="topbar-right">
         <button class="bell-btn" title="10 km SOS Alarms" onclick="switchTab('alerts', document.querySelector('.nav-btn[data-tab=alerts]'))">
-          🔔
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+          </svg>
           <span class="bell-badge" id="bellCount">1</span>
         </button>
         <button class="avatar-btn" id="openProfileBtn" title="Profile & Settings">MA</button>
@@ -634,48 +624,73 @@
     </header>
 
     <main class="content">
-      <!-- TAB 1: HOME (CLEAN MODERN DASHBOARD) -->
+      <!-- TAB 1: HOME (EXACT DESIGN FROM MOCKUP) -->
       <section class="view active" id="view-home">
-        <!-- ONLY Place for Org / NGO / Trust / Group Registration -->
+        <!-- Dark Slate Register Banner -->
         <div class="org-cta-banner" onclick="openModal('orgModal')">
           <div class="org-cta-left">
-            <div class="org-cta-icon">🏛️</div>
+            <div class="org-cta-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                <path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/>
+                <path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/>
+                <path d="M8 10h.01"/><path d="M8 14h.01"/>
+              </svg>
+            </div>
             <div class="org-cta-text">
-              <h3>Create Group, Org, NGO or Trust</h3>
-              <p>Register services & join 10 km SOS network</p>
+              <h3>Create Group, Org, NGO<br>or Trust</h3>
             </div>
           </div>
           <button class="org-cta-btn" type="button">+ Register</button>
         </div>
 
-        <!-- Modern Elevated SOS Cards (No Flat Color Blocks) -->
+        <!-- 2 Prominent Tactile SOS Cards (Exact Mockup Text) -->
         <div class="sos-grid">
-          <button class="sos-modern-card sos-critical-card" onclick="openCriticalPinModal()">
-            <div class="sos-icon-box">🚨</div>
-            <div>
-              <span class="sos-tag">2-Step PIN Lock</span>
-              <h3>Critical SOS</h3>
-              <p>Alerts Contacts + 10 km radius users & SOS-ready NGOs.</p>
+          <button class="sos-card sos-critical-card" onclick="openCriticalPinModal()">
+            <div class="sos-card-head">
+              <h3>CRITICAL SOS</h3>
+              <span class="sos-pill">2-STEP PIN</span>
             </div>
+            <div class="sos-circle-wrap sos-critical-wrap">
+              <div class="sos-circle-btn sos-critical-btn">
+                <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                  <path d="M12 14c-4.5 5-4.5 15 0 20M36 14c4.5 5 4.5 15 0 20M16.5 18c-2.8 3.2-2.8 8.8 0 12M31.5 18c2.8 3.2 2.8 8.8 0 12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+                  <text x="24" y="27.5" text-anchor="middle" fill="#fff" font-size="10.5" font-weight="800" font-family="Inter, sans-serif">SOS</text>
+                </svg>
+              </div>
+            </div>
+            <div class="sos-card-foot">10 km Radius Alert</div>
           </button>
 
-          <button class="sos-modern-card sos-safety-card" onclick="triggerSafetySOS()">
-            <div class="sos-icon-box">🛡️</div>
-            <div>
-              <span class="sos-tag">1-Tap Direct</span>
-              <h3>Safety SOS</h3>
-              <p>Sends live location to your trusted Contacts only.</p>
+          <button class="sos-card sos-safety-card" onclick="triggerSafetySOS()">
+            <div class="sos-card-head">
+              <h3>SAFETY SOS</h3>
+              <span class="sos-pill">1-TAP DIRECT</span>
             </div>
+            <div class="sos-circle-wrap sos-safety-wrap">
+              <div class="sos-circle-btn sos-safety-btn">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+              </div>
+            </div>
+            <div class="sos-card-foot">Contacts Only</div>
           </button>
         </div>
 
-        <!-- Clickable Patient Details Card (For Blood Donor Search) -->
+        <!-- Dashed Add Patient Details Card -->
         <div class="patient-trigger-card" id="patientCard" onclick="openModal('patientModal')">
           <div class="pt-left">
-            <div class="pt-icon" id="ptCardIcon">🩸</div>
+            <div class="pt-icon" id="ptCardIcon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </div>
             <div class="pt-text">
               <h4 id="ptCardTitle">Add Patient Details</h4>
-              <p id="ptCardSub">Tap to fill info for Blood Donor Search</p>
+              <p id="ptCardSub">Required for blood donor search</p>
             </div>
           </div>
           <span class="pt-action" id="ptCardBtnLabel">+ Fill</span>
@@ -684,12 +699,9 @@
         <!-- Find Blood Donor Card -->
         <div class="card">
           <div class="card-header">
-            <div>
-              <div class="card-title">Find Blood Donor</div>
-              <div class="card-sub">NGOs, Trusts, Camps, Groups & Local Donors</div>
-            </div>
+            <div class="card-title">Find Blood Donor</div>
           </div>
-          <button class="btn btn-primary" onclick="searchDonors()">Search Matching Donors</button>
+          <button class="btn btn-teal" onclick="searchDonors()">Search Matching Donors</button>
           <div id="homeSearchResults" class="list-stack"></div>
         </div>
       </section>
@@ -700,28 +712,28 @@
           <div class="card-header">
             <div>
               <div class="card-title">Emergency Contact List</div>
-              <div class="card-sub">Receives both Critical SOS & Safety SOS alerts</div>
+              <div class="card-sub">Receives Critical & Safety SOS alerts</div>
             </div>
-            <button class="btn btn-dark btn-sm" onclick="pickPhoneContact()">📱 Phonebook</button>
+            <button class="btn btn-dark btn-sm" onclick="pickPhoneContact()">Phonebook</button>
           </div>
           <label class="field-label">Add Contact Manually</label>
           <div class="row-2">
             <input type="text" id="cName" placeholder="Full Name" />
             <input type="tel" id="cPhone" placeholder="Phone (+91...)" />
           </div>
-          <input type="text" id="cRel" placeholder="Relation (e.g., Brother, Friend, Spouse)" />
-          <button class="btn btn-primary" onclick="addContact()">+ Add to Emergency Circle</button>
+          <input type="text" id="cRel" placeholder="Relation (e.g., Brother, Friend)" />
+          <button class="btn btn-teal" onclick="addContact()">+ Add to Emergency Circle</button>
           <div id="contactList" class="list-stack"></div>
         </div>
       </section>
 
-      <!-- TAB 3: ALARMS (No duplicate Org Register button here) -->
+      <!-- TAB 3: ALARMS -->
       <section class="view" id="view-alerts">
         <div class="card">
           <div class="switch-row">
             <div>
-              <div style="font-size:13px;font-weight:700;">Blood Donor Availability</div>
-              <div style="font-size:11px;color:#0f766e;">Turn ON to appear in local searches</div>
+              <div style="font-size:13.5px;font-weight:700;">Blood Donor Availability</div>
+              <div style="font-size:11px;color:var(--teal-dark);">Turn ON to appear in live searches</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="donorAvailableSwitch" checked onchange="toggleDonorStatus()" />
@@ -729,7 +741,6 @@
             </label>
           </div>
         </div>
-
         <div class="card">
           <div class="card-header">
             <div>
@@ -741,17 +752,17 @@
         </div>
       </section>
 
-      <!-- TAB 4: PROFILE (No duplicate Org Register option here) -->
+      <!-- TAB 4: PROFILE -->
       <section class="view" id="view-profile">
         <div class="card">
           <div class="card-header">
             <div>
               <div class="card-title">My Profile</div>
-              <div class="card-sub">Verified & saved</div>
+              <div class="card-sub">Verified & synced live</div>
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-            <div class="avatar-btn" style="width:54px;height:54px;font-size:17px;border-radius:16px;" id="profilePreview">MA</div>
+            <div class="avatar-btn" style="width:54px;height:54px;font-size:17px;" id="profilePreview">MA</div>
             <div style="flex:1;">
               <label class="field-label">Profile Picture</label>
               <input type="file" accept="image/*" id="profilePicInput" style="margin-bottom:0;padding:6px;font-size:11px;" />
@@ -776,11 +787,10 @@
           </div>
           <label class="field-label">Email Address (Optional)</label>
           <input type="email" id="pEmail" placeholder="name@example.com" />
-          <button class="btn btn-primary" onclick="saveProfileDirect()">Update Profile</button>
+          <button class="btn btn-teal" onclick="saveProfileDirect()">Update Profile</button>
         </div>
-
         <div class="card">
-          <div class="card-title" style="margin-bottom:8px;">App Menu & Settings</div>
+          <div class="card-title" style="margin-bottom:10px;">App Menu & Settings</div>
           <div class="menu-item" onclick="openInfoModal('rules')"><span>App Rules & Terms</span><span>›</span></div>
           <div class="menu-item" onclick="openInfoModal('about')"><span>About App & About Us</span><span>›</span></div>
           <div class="menu-item" onclick="openInfoModal('settings')"><span>General Settings</span><span>›</span></div>
@@ -791,19 +801,36 @@
       </section>
     </main>
 
-    <!-- Bottom Nav: Leftmost tab is now HOME -->
+    <!-- Bottom Nav with Clean Vector Icons -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home', this)">
-        <span class="nav-icon">🏠</span><span>Home</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Home</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-btn" data-tab="contacts" onclick="switchTab('contacts', this)">
-        <span class="nav-icon">👥</span><span>Contacts</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span>Contacts</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-btn" data-tab="alerts" onclick="switchTab('alerts', this)">
-        <span class="nav-icon">🔔</span><span>Alarms</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+        </svg>
+        <span>Alarms</span>
+        <span class="nav-dot"></span>
       </button>
       <button class="nav-btn" data-tab="profile" onclick="switchTab('profile', this)">
-        <span class="nav-icon">👤</span><span>Profile</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profile</span>
+        <span class="nav-dot"></span>
       </button>
     </nav>
   </div>
@@ -836,15 +863,15 @@
       <input type="text" id="ptNote" placeholder="e.g., Urgent today" />
       <div class="row-2" style="margin-top:6px;">
         <button class="btn btn-outline" onclick="closeModal('patientModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="savePatientDetails()">Save Details</button>
+        <button class="btn btn-teal" onclick="savePatientDetails()">Save Details</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: Modern Master Registration (Structured Address Proof + Yes/No Ticks) -->
+  <!-- MODAL: Master Org Registration -->
   <div class="modal-backdrop" id="orgModal">
     <div class="modal-box">
-      <h3 style="font-size:17px;font-weight:800;color:var(--text);">Create Group, Org, NGO or Trust</h3>
+      <h3 style="font-size:17px;font-weight:800;">Create Group, Org, NGO or Trust</h3>
       <p style="font-size:11.5px;color:var(--muted);margin:3px 0 10px;">Complete your profile & structured address proof below.</p>
 
       <div class="section-divider">1. Basic Identity</div>
@@ -855,7 +882,6 @@
         <option value="Trust">Trust / Welfare Foundation</option>
         <option value="Group">Local Volunteer Group</option>
       </select>
-
       <label class="field-label" id="orgNameLabel">Official Name *</label>
       <input type="text" id="orgName" placeholder="Enter official name" />
 
@@ -865,7 +891,6 @@
         <label class="field-label">Upload Certificate / License File (Optional)</label>
         <input type="file" id="orgCertFile" accept="image/*,.pdf" style="padding:6px;font-size:11px;" />
       </div>
-
       <div id="localGroupFields" style="display:none;">
         <div class="row-2">
           <div>
@@ -899,7 +924,6 @@
         </div>
       </div>
 
-      <!-- STRUCTURED ADDRESS PROOF -->
       <div class="section-divider">2. Address Proof (Structured)</div>
       <div class="row-2">
         <div>
@@ -951,7 +975,6 @@
           </select>
         </div>
       </div>
-
       <div class="row-2">
         <div>
           <label class="field-label">District *</label>
@@ -962,70 +985,31 @@
           <input type="text" id="orgTaluk" placeholder="e.g., Channagiri" />
         </div>
       </div>
-
       <label class="field-label">Address (Area / Street / Village) *</label>
       <input type="text" id="orgAddress" placeholder="e.g., Main Road, Nallur Village" />
 
       <div class="section-divider">3. Services & 10 km SOS Readiness</div>
       <div class="yn-list">
-        <div class="yn-row">
-          <span>🩸 Blood Donation / Blood Bank</span>
-          <div class="yn-toggle">
-            <input type="radio" name="svcBlood" id="svcBloodY" value="Yes" checked><label for="svcBloodY" class="yes-lbl">Yes</label>
-            <input type="radio" name="svcBlood" id="svcBloodN" value="No"><label for="svcBloodN" class="no-lbl">No</label>
-          </div>
-        </div>
-        <div class="yn-row">
-          <span>🚑 Medical / Ambulance Help</span>
-          <div class="yn-toggle">
-            <input type="radio" name="svcMed" id="svcMedY" value="Yes"><label for="svcMedY" class="yes-lbl">Yes</label>
-            <input type="radio" name="svcMed" id="svcMedN" value="No" checked><label for="svcMedN" class="no-lbl">No</label>
-          </div>
-        </div>
-        <div class="yn-row">
-          <span>💰 Financial / Medical Aid</span>
-          <div class="yn-toggle">
-            <input type="radio" name="svcFin" id="svcFinY" value="Yes"><label for="svcFinY" class="yes-lbl">Yes</label>
-            <input type="radio" name="svcFin" id="svcFinN" value="No" checked><label for="svcFinN" class="no-lbl">No</label>
-          </div>
-        </div>
-        <div class="yn-row">
-          <span>⛺ Blood / Health Camps</span>
-          <div class="yn-toggle">
-            <input type="radio" name="svcCamp" id="svcCampY" value="Yes"><label for="svcCampY" class="yes-lbl">Yes</label>
-            <input type="radio" name="svcCamp" id="svcCampN" value="No" checked><label for="svcCampN" class="no-lbl">No</label>
-          </div>
-        </div>
-        <div class="yn-row">
-          <span>🕒 24/7 Emergency Available</span>
-          <div class="yn-toggle">
-            <input type="radio" name="svc247" id="svc247Y" value="Yes" checked><label for="svc247Y" class="yes-lbl">Yes</label>
-            <input type="radio" name="svc247" id="svc247N" value="No"><label for="svc247N" class="no-lbl">No</label>
-          </div>
-        </div>
-        <div class="yn-row highlight">
-          <span>🚨 Join 10 km Critical SOS Alarms?</span>
-          <div class="yn-toggle">
-            <input type="radio" name="svcSOS" id="svcSOSY" value="Yes" checked><label for="svcSOSY" class="yes-lbl">Yes</label>
-            <input type="radio" name="svcSOS" id="svcSOSN" value="No"><label for="svcSOSN" class="no-lbl">No</label>
-          </div>
-        </div>
+        <div class="yn-row"><span>Blood Donation / Blood Bank</span><div class="yn-toggle"><input type="radio" name="svcBlood" id="svcBloodY" value="Yes" checked><label for="svcBloodY" class="yes-lbl">Yes</label><input type="radio" name="svcBlood" id="svcBloodN" value="No"><label for="svcBloodN" class="no-lbl">No</label></div></div>
+        <div class="yn-row"><span>Medical / Ambulance Help</span><div class="yn-toggle"><input type="radio" name="svcMed" id="svcMedY" value="Yes"><label for="svcMedY" class="yes-lbl">Yes</label><input type="radio" name="svcMed" id="svcMedN" value="No" checked><label for="svcMedN" class="no-lbl">No</label></div></div>
+        <div class="yn-row"><span>Financial / Medical Aid</span><div class="yn-toggle"><input type="radio" name="svcFin" id="svcFinY" value="Yes"><label for="svcFinY" class="yes-lbl">Yes</label><input type="radio" name="svcFin" id="svcFinN" value="No" checked><label for="svcFinN" class="no-lbl">No</label></div></div>
+        <div class="yn-row"><span>Blood / Health Camps</span><div class="yn-toggle"><input type="radio" name="svcCamp" id="svcCampY" value="Yes"><label for="svcCampY" class="yes-lbl">Yes</label><input type="radio" name="svcCamp" id="svcCampN" value="No" checked><label for="svcCampN" class="no-lbl">No</label></div></div>
+        <div class="yn-row"><span>24/7 Emergency Available</span><div class="yn-toggle"><input type="radio" name="svc247" id="svc247Y" value="Yes" checked><label for="svc247Y" class="yes-lbl">Yes</label><input type="radio" name="svc247" id="svc247N" value="No"><label for="svc247N" class="no-lbl">No</label></div></div>
+        <div class="yn-row highlight"><span>Join 10 km Critical SOS Alarms?</span><div class="yn-toggle"><input type="radio" name="svcSOS" id="svcSOSY" value="Yes" checked><label for="svcSOSY" class="yes-lbl">Yes</label><input type="radio" name="svcSOS" id="svcSOSN" value="No"><label for="svcSOSN" class="no-lbl">No</label></div></div>
       </div>
 
       <div class="row-2" style="margin-top:8px;">
         <button class="btn btn-outline" onclick="closeModal('orgModal')">Cancel</button>
-        <button class="btn btn-primary" onclick="saveOrgRegistration()">Register & Save</button>
+        <button class="btn btn-teal" onclick="saveOrgRegistration()">Register & Save</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL: 2-Step Critical SOS PIN Confirmation -->
+  <!-- MODAL: 2-Step Critical SOS PIN -->
   <div class="modal-backdrop" id="pinModal">
     <div class="modal-box">
-      <h3 style="font-size:17px;font-weight:800;color:var(--red);">Confirm Critical SOS</h3>
-      <p style="font-size:12px;color:var(--muted);margin-top:4px;">
-        Shares your <strong>exact live location</strong> with Emergency Contacts + <strong>10 km radius</strong> (Users & SOS-Ready NGOs):
-      </p>
+      <h3 style="font-size:17px;font-weight:800;color:var(--crimson);">Confirm Critical SOS</h3>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">Shares your <strong>exact live location</strong> with Emergency Contacts + <strong>10 km radius</strong>:</p>
       <div class="pin-display" id="generatedPin">4829</div>
       <label class="field-label">Emergency Type</label>
       <select id="criticalType">
@@ -1055,7 +1039,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-   import { getFirestore, collection, addDoc, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBtXpd8JuwqifqmODWz10QbjQUXiurwweg",
@@ -1068,96 +1052,62 @@
     };
 
     let db = null;
-    try {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-    } catch (e) {
-      console.warn("Firebase init fallback to localStorage:", e);
-    }
+    try { db = getFirestore(initializeApp(firebaseConfig)); } catch (e) { console.warn("Firebase fallback:", e); }
 
-    // --- State ---
     let currentCoords = { lat: 14.0853, lng: 75.9255 };
-    let currentPin = "";
-    let loginPin = "";
+    let currentPin = "", loginPin = "";
     let savedPatient = JSON.parse(localStorage.getItem("lb_patient")) || null;
     let isLoggedIn = localStorage.getItem("lb_logged_in") === "true";
 
     const defaultDirectory = [
       { type: "NGO", name: "Red Cross Blood Wing", blood: "ALL", dist: "1.8 km", phone: "+919000011111", services: ["Blood", "Medical", "24/7"], sosReady: true, meta: "Karnataka · Davangere" },
       { type: "Group", name: "Davangere Youth Blood Donors", blood: "A+", dist: "2.4 km", phone: "+919000022222", services: ["Blood", "Camps"], sosReady: true, meta: "Unregistered · 40 members" },
-      { type: "Donor", name: "Rahul K. (Available)", blood: "A+", dist: "3.1 km", phone: "+919000033333", services: ["Blood"], sosReady: false, meta: "Local Donor" },
       { type: "Trust", name: "LifeSaver Community Trust", blood: "ALL", dist: "4.2 km", phone: "+919000055555", services: ["Blood", "Financial Aid"], sosReady: true, meta: "Karnataka · Channagiri" }
     ];
 
     let registeredOrgs = JSON.parse(localStorage.getItem("lb_orgs")) || [];
-    let directory = [...registeredOrgs, ...defaultDirectory];
+    let contacts = JSON.parse(localStorage.getItem("lb_contacts")) || [{ name: "Emergency Family", phone: "+919019855690", rel: "Primary" }];
+    let alerts = JSON.parse(localStorage.getItem("lb_alerts")) || [{ id: 1, type: "Medical Emergency", note: "Demo Alert — User needs immediate assistance", lat: 14.0861, lng: 75.9280, phone: "+919019855690", time: "Just now" }];
+    let profile = JSON.parse(localStorage.getItem("lb_profile")) || { name: "Mohamed Azghar", phone: "+919019855690", email: "mohamedazghar55@gmail.com", blood: "A+", pic: "" };
 
-    let contacts = JSON.parse(localStorage.getItem("lb_contacts")) || [
-      { name: "Emergency Family", phone: "+919019855690", rel: "Primary" }
-    ];
-
-    let alerts = JSON.parse(localStorage.getItem("lb_alerts")) || [
-      {
-        id: 1,
-        type: "Medical Emergency",
-        note: "Demo Alert — User needs immediate assistance",
-        lat: 14.0861,
-        lng: 75.9280,
-        phone: "+919019855690",
-        time: "Just now"
-      }
-    ];
-
-    let profile = JSON.parse(localStorage.getItem("lb_profile")) || {
-      name: "Mohamed Azghar",
-      phone: "+919019855690",
-      email: "mohamedazghar55@gmail.com",
-      blood: "A+",
-      pic: ""
-    };
-
-    // --- UI Helpers ---
     window.showToast = (msg) => {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
+      const t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show");
       setTimeout(() => t.classList.remove("show"), 2800);
     };
-
     window.switchTab = (tabId, btn) => {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
       document.getElementById("view-" + tabId).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
     };
-
     window.openModal = (id) => document.getElementById(id).classList.add("open");
     window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+    document.getElementById("openProfileBtn").onclick = () => window.switchTab("profile", document.querySelector('.nav-btn[data-tab="profile"]'));
 
-    document.getElementById("openProfileBtn").onclick = () => {
-      window.switchTab("profile", document.querySelector('.nav-btn[data-tab="profile"]'));
-    };
-
-    // --- Silent Background GPS (Not Shown on Dashboard) ---
     function fetchBackgroundGPS() {
       if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          currentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        },
-        () => {}
-      );
+      navigator.geolocation.getCurrentPosition((pos) => { currentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude }; }, () => {});
     }
 
-    // --- Auto 6-Digit Login Gate ---
+    async function syncDonorToFirestore() {
+      if (!db || !profile.phone) return;
+      const docId = profile.phone.replace(/\D/g, "");
+      if (!docId) return;
+      const isAvailable = document.getElementById("donorAvailableSwitch")?.checked ?? true;
+      try {
+        await setDoc(doc(db, "donors", docId), {
+          type: "Donor", name: profile.name || "LifeBridge User", phone: profile.phone, email: profile.email || "",
+          blood: profile.blood || "A+", available: isAvailable, services: ["Blood"], sosReady: false,
+          meta: "Live Registered Donor", dist: "Nearby", updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) { console.warn("Donor sync skipped:", err); }
+    }
+
     window.generateLoginPin = () => {
       const name = document.getElementById("loginName").value.trim();
       const code = document.getElementById("loginCountryCode").value;
       const phone = document.getElementById("loginPhone").value.trim();
-      if (!name || phone.length < 7) {
-        window.showToast("Enter your full name and valid phone number.");
-        return;
-      }
+      if (!name || phone.length < 7) return window.showToast("Enter your full name and valid phone number.");
       loginPin = String(Math.floor(100000 + Math.random() * 900000));
       document.getElementById("generatedLoginPin").textContent = loginPin;
       document.getElementById("loginPinInput").value = "";
@@ -1166,46 +1116,12 @@
       profile.name = name;
       profile.phone = code + phone.replace(/\D/g, "");
     };
-
     window.backToAuthStep1 = () => {
       document.getElementById("authStep2").style.display = "none";
       document.getElementById("authStep1").style.display = "block";
     };
-
-    // --- Helper: Donor Profile ko Firestore mein save/update karne ke liye ---
-    async function syncDonorToFirestore() {
-      if (!db || !profile.phone) return;
-      const docId = profile.phone.replace(/\D/g, "");
-      if (!docId) return;
-
-      const isAvailable = document.getElementById("donorAvailableSwitch")?.checked ?? true;
-      const donorData = {
-        type: "Donor",
-        name: profile.name || "LifeBridge User",
-        phone: profile.phone,
-        email: profile.email || "",
-        blood: profile.blood || "A+",
-        available: isAvailable,
-        services: ["Blood"],
-        sosReady: false,
-        meta: "Live Registered Donor",
-        dist: "Nearby",
-        updatedAt: Date.now()
-      };
-
-      try {
-        await setDoc(doc(db, "donors", docId), donorData, { merge: true });
-      } catch (err) {
-        console.warn("Firestore donor sync failed:", err);
-      }
-    }
-
     window.verifyLoginPin = async () => {
-      const entered = document.getElementById("loginPinInput").value.trim();
-      if (entered !== loginPin) {
-        window.showToast("Incorrect 6-digit PIN. Try again.");
-        return;
-      }
+      if (document.getElementById("loginPinInput").value.trim() !== loginPin) return window.showToast("Incorrect 6-digit PIN.");
       localStorage.setItem("lb_logged_in", "true");
       localStorage.setItem("lb_profile", JSON.stringify(profile));
       document.getElementById("authScreen").classList.add("hidden");
@@ -1214,14 +1130,12 @@
       window.showToast("Logged in & synced live!");
     };
 
-    // --- Patient Details Card ---
     function renderPatientCard() {
       const card = document.getElementById("patientCard");
       const icon = document.getElementById("ptCardIcon");
       const title = document.getElementById("ptCardTitle");
       const sub = document.getElementById("ptCardSub");
       const btn = document.getElementById("ptCardBtnLabel");
-
       if (savedPatient && savedPatient.name && savedPatient.hospital) {
         card.classList.add("filled");
         icon.textContent = savedPatient.blood;
@@ -1235,23 +1149,19 @@
         document.getElementById("ptNote").value = savedPatient.note || "";
       } else {
         card.classList.remove("filled");
-        icon.textContent = "🩸";
+        icon.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`;
         title.textContent = "Add Patient Details";
-        sub.textContent = "Tap to fill info for Blood Donor Search";
+        sub.textContent = "Required for blood donor search";
         btn.textContent = "+ Fill";
       }
     }
-
     window.savePatientDetails = () => {
       const name = document.getElementById("ptName").value.trim();
       const blood = document.getElementById("ptBloodGroup").value;
       const units = document.getElementById("ptUnits").value.trim();
       const hospital = document.getElementById("ptHospital").value.trim();
       const note = document.getElementById("ptNote").value.trim();
-      if (!name || !hospital) {
-        window.showToast("Please enter Patient Name & Hospital/Area.");
-        return;
-      }
+      if (!name || !hospital) return window.showToast("Please enter Patient Name & Hospital/Area.");
       savedPatient = { name, blood, units, hospital, note };
       localStorage.setItem("lb_patient", JSON.stringify(savedPatient));
       renderPatientCard();
@@ -1259,27 +1169,13 @@
       window.showToast("Patient details saved!");
     };
 
-    // --- Org / NGO / Trust / Group Master Register ---
     window.updateOrgFormFields = () => {
       const type = document.getElementById("orgType").value;
-      const ngoFields = document.getElementById("ngoOrgFields");
-      const grpFields = document.getElementById("localGroupFields");
-      const label = document.getElementById("orgNameLabel");
-      if (type === "Group") {
-        ngoFields.style.display = "none";
-        grpFields.style.display = "block";
-        label.textContent = "Local Group Name *";
-      } else {
-        ngoFields.style.display = "block";
-        grpFields.style.display = "none";
-        label.textContent = type + " Name *";
-      }
+      document.getElementById("ngoOrgFields").style.display = type === "Group" ? "none" : "block";
+      document.getElementById("localGroupFields").style.display = type === "Group" ? "block" : "none";
+      document.getElementById("orgNameLabel").textContent = type === "Group" ? "Local Group Name *" : type + " Name *";
     };
-
-    function getRadioVal(name) {
-      const checked = document.querySelector(`input[name="${name}"]:checked`);
-      return checked ? checked.value === "Yes" : false;
-    }
+    const getRadioVal = (n) => (document.querySelector(`input[name="${n}"]:checked`)?.value === "Yes");
 
     window.saveOrgRegistration = async () => {
       const type = document.getElementById("orgType").value;
@@ -1291,27 +1187,18 @@
       const district = document.getElementById("orgDistrict").value.trim();
       const taluk = document.getElementById("orgTaluk").value.trim();
       const address = document.getElementById("orgAddress").value.trim();
+      if (!name || !phone || !state || !district || !taluk || !address) return window.showToast("Complete all required fields.");
 
-      if (!name || !phone || !state || !district || !taluk || !address) {
-        window.showToast("Please complete all required identity & address proof fields.");
-        return;
-      }
-
-      let cert = "";
-      let meta = `${state}, ${district}, ${taluk} · ${address}`;
+      let cert = "", meta = `${state}, ${district}, ${taluk} · ${address}`;
       if (type === "Group") {
         const reg = document.getElementById("grpRegStatus").value;
         const mem = document.getElementById("grpMembers").value.trim();
         meta = `${reg}${mem ? " · " + mem + " members" : ""} · ${meta}`;
       } else {
         cert = document.getElementById("orgCert").value.trim();
-        if (!cert) {
-          window.showToast("Enter Govt. Registration / Certificate Number.");
-          return;
-        }
+        if (!cert) return window.showToast("Enter Govt. Registration / Certificate Number.");
         meta = `Cert: ${cert} · ${meta}`;
       }
-
       const services = [];
       if (getRadioVal("svcBlood")) services.push("Blood");
       if (getRadioVal("svcMed")) services.push("Medical");
@@ -1320,181 +1207,116 @@
       if (getRadioVal("svc247")) services.push("24/7");
       const sosReady = getRadioVal("svcSOS");
 
-      const newEntry = {
-        type, name, blood, dist: "Nearby", phone,
-        country, state, district, taluk, address, cert,
-        services, sosReady, meta, createdAt: Date.now()
-      };
-
+      const newEntry = { type, name, blood, dist: "Nearby", phone, country, state, district, taluk, address, cert, services, sosReady, meta, createdAt: Date.now() };
       registeredOrgs.unshift(newEntry);
       localStorage.setItem("lb_orgs", JSON.stringify(registeredOrgs));
-      directory = [...registeredOrgs, ...defaultDirectory];
-
-      if (db) {
-        try { await addDoc(collection(db, "organizations"), newEntry); }
-        catch (err) { console.warn("Firestore write skipped (check rules):", err); }
-      }
-
+      if (db) { try { await addDoc(collection(db, "organizations"), newEntry); } catch (e) {} }
       window.closeModal("orgModal");
       window.showToast(sosReady ? `${name} registered & joined 10 km SOS Network!` : `${name} registered!`);
     };
 
-    // --- 2-Step Critical SOS ---
     window.openCriticalPinModal = () => {
       currentPin = String(Math.floor(1000 + Math.random() * 9000));
       document.getElementById("generatedPin").textContent = currentPin;
       document.getElementById("pinInput").value = "";
       window.openModal("pinModal");
     };
-
     window.confirmCriticalSOS = async () => {
-      if (document.getElementById("pinInput").value.trim() !== currentPin) {
-        window.showToast("Incorrect 4-digit PIN.");
-        return;
-      }
+      if (document.getElementById("pinInput").value.trim() !== currentPin) return window.showToast("Incorrect 4-digit PIN.");
       const type = document.getElementById("criticalType").value;
       const mapUrl = `https://www.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}`;
-      const sosReadyCount = directory.filter(d => d.sosReady).length;
-
       const newAlert = {
-        id: Date.now(),
-        type,
-        note: `Sent by ${profile.name} (${profile.blood}) to Contacts + ${sosReadyCount} SOS-Ready Orgs`,
-        lat: currentCoords.lat,
-        lng: currentCoords.lng,
-        phone: profile.phone,
+        id: Date.now(), type, note: `Sent by ${profile.name} (${profile.blood}) to Contacts + 10 km SOS Network`,
+        lat: currentCoords.lat, lng: currentCoords.lng, phone: profile.phone,
         time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
       };
-
       alerts.unshift(newAlert);
       localStorage.setItem("lb_alerts", JSON.stringify(alerts));
       renderAlerts();
-      if (db) {
-        try { await addDoc(collection(db, "sos_alerts"), newAlert); }
-        catch (err) { console.warn("Firestore alert write skipped:", err); }
-      }
-
+      if (db) { try { await addDoc(collection(db, "sos_alerts"), newAlert); } catch (e) {} }
       window.closeModal("pinModal");
-      window.showToast(`🚨 Critical SOS sent to Contacts & ${sosReadyCount} SOS-Ready Orgs!`);
-
+      window.showToast("Critical SOS sent to Contacts & 10 km radius!");
       if (contacts.length > 0) {
         const msg = encodeURIComponent(`🚨 CRITICAL SOS (${type})\nUser: ${profile.name} (${profile.blood})\nExact Location: ${mapUrl}`);
         window.open(`https://wa.me/${contacts[0].phone.replace(/\D/g, "")}?text=${msg}`, "_blank");
       }
     };
-
-    // --- 1-Tap Safety SOS ---
     window.triggerSafetySOS = () => {
-      if (contacts.length === 0) {
-        window.showToast("Add at least 1 emergency contact first.");
-        return;
-      }
+      if (contacts.length === 0) return window.showToast("Add at least 1 emergency contact first.");
       const mapUrl = `https://www.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}`;
-      window.showToast("🛡️ Safety SOS sent to Contacts ONLY!");
+      window.showToast("Safety SOS sent to Contacts ONLY!");
       const msg = encodeURIComponent(`⚠️ SAFETY SOS!\nI feel unsafe and need help.\nLive Location: ${mapUrl}`);
       window.open(`https://wa.me/${contacts[0].phone.replace(/\D/g, "")}?text=${msg}`, "_blank");
     };
 
-    // --- Blood Donor Search ---
-   window.searchDonors = async () => {
+    window.searchDonors = async () => {
       if (!savedPatient || !savedPatient.name || !savedPatient.hospital) {
         window.showToast("Fill Patient Details first!");
-        window.openModal("patientModal");
-        return;
+        return window.openModal("patientModal");
       }
-
       const container = document.getElementById("homeSearchResults");
       container.innerHTML = `<p style="font-size:12px;color:var(--muted);text-align:center;padding:12px;">Searching live donors & NGOs...</p>`;
-
       let liveList = [...registeredOrgs];
-
       if (db) {
         try {
-          const donorSnap = await getDocs(collection(db, "donors"));
-          donorSnap.forEach((docSnap) => {
-            const d = docSnap.data();
-            if (d.available !== false) liveList.push(d);
-          });
-
-          const orgSnap = await getDocs(collection(db, "organizations"));
-          orgSnap.forEach((docSnap) => {
-            liveList.push(docSnap.data());
-          });
-        } catch (err) {
-          console.warn("Firestore read failed:", err);
-          window.showToast("Offline/Rules issue: showing saved list.");
-        }
+          (await getDocs(collection(db, "donors"))).forEach(s => { const d = s.data(); if (d.available !== false) liveList.push(d); });
+          (await getDocs(collection(db, "organizations"))).forEach(s => liveList.push(s.data()));
+        } catch (err) { console.warn("Firestore read failed:", err); }
       }
-
-      const combined = [...liveList, ...defaultDirectory];
       const seen = new Set();
-      const uniqueList = combined.filter((item) => {
+      const uniqueList = [...liveList, ...defaultDirectory].filter(item => {
         const key = (item.phone || "").replace(/\D/g, "") + "_" + item.type;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
+        if (seen.has(key)) return false; seen.add(key); return true;
       });
-
-      const matches = uniqueList.filter(
-        (d) => d.blood === savedPatient.blood || d.blood === "ALL"
-      );
-
+      const matches = uniqueList.filter(d => d.blood === savedPatient.blood || d.blood === "ALL");
       const mapUrl = `https://www.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}`;
       const waMsg = encodeURIComponent(
         `🩸 URGENT BLOOD REQUIREMENT\nPatient: ${savedPatient.name}\nBlood Group: ${savedPatient.blood}\n` +
         (savedPatient.units ? `Units: ${savedPatient.units}\n` : "") +
-        `Hospital/Area: ${savedPatient.hospital}\n` +
-        (savedPatient.note ? `Note: ${savedPatient.note}\n` : "") +
+        `Hospital/Area: ${savedPatient.hospital}\n` + (savedPatient.note ? `Note: ${savedPatient.note}\n` : "") +
         `Location: ${mapUrl}\nContact: ${profile.phone}`
       );
-
       if (matches.length === 0) {
         container.innerHTML = `<p style="font-size:12px;color:var(--muted);text-align:center;padding:10px;">No donors found for ${savedPatient.blood}.</p>`;
         return;
       }
-
-      container.innerHTML = matches.map((d) => `
+      container.innerHTML = matches.map(d => {
+        const initials = (d.name || "LB").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        return `
         <div class="donor-card">
-          <div class="item-main">
-            <div>
-              <span class="tag ${d.type === 'NGO' || d.type === 'Organization' || d.type === 'Trust' ? 'tag-teal' : (d.type === 'Group' ? 'tag-amber' : 'tag-red')}">${d.type}</span>
-              <span class="tag tag-amber">${d.blood === 'ALL' ? 'All Groups' : d.blood}</span>
-              ${d.sosReady ? '<span class="tag tag-green">🚨 SOS Ready</span>' : ''}
+          <div class="donor-top">
+            <div class="donor-avatar">${initials}</div>
+            <div class="donor-info">
+              <h4>${d.name} (${d.blood === 'ALL' ? 'All' : d.blood})</h4>
+              <div class="phone-line">${d.phone}</div>
             </div>
-            <h4>${d.name}</h4>
-            <p>${d.meta ? d.meta + " · " : ""}Approx. ${d.dist || "Nearby"}</p>
-            ${d.services && d.services.length ? `<p style="margin-top:2px;"><strong>Services:</strong> ${d.services.join(", ")}</p>` : ""}
-            <div class="phone-line">📞 ${d.phone}</div>
           </div>
+          <div class="badge-row">
+            <span class="tag">${d.type}</span>
+            <span class="tag tag-teal">${d.blood === 'ALL' ? 'All Groups' : d.blood}</span>
+            ${d.sosReady ? '<span class="tag tag-green">SOS Ready</span>' : ''}
+          </div>
+          ${d.meta ? `<div class="donor-meta">${d.meta}</div>` : ''}
           <div class="donor-btns">
-            <a class="action-pill call-pill" href="tel:${d.phone}">📞 Direct Call</a>
-            <a class="action-pill wa-pill" target="_blank" href="https://wa.me/${(d.phone || '').replace(/\D/g, '')}?text=${waMsg}">💬 WhatsApp Req</a>
+            <a class="action-pill call-pill" href="tel:${d.phone}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Direct Call
+            </a>
+            <a class="action-pill wa-pill" target="_blank" href="https://wa.me/${(d.phone || '').replace(/\D/g, '')}?text=${waMsg}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              WhatsApp Req
+            </a>
           </div>
-        </div>
-      `).join("");
-
-      window.showToast(`Found ${matches.length} live matches for ${savedPatient.blood}`);
+        </div>`;
+      }).join("");
+      window.showToast(`Found ${matches.length} live matches`);
     };
 
-    // --- Contacts ---
     function renderContacts() {
-      const list = document.getElementById("contactList");
-      list.innerHTML = contacts.length === 0
+      document.getElementById("contactList").innerHTML = contacts.length === 0
         ? `<p style="font-size:12px;color:var(--muted);margin-top:8px;">No contacts added yet.</p>`
-        : contacts.map((c, idx) => `
-          <div class="item-card">
-            <div class="item-main">
-              <h4>${c.name}</h4>
-              <p>${c.rel || "Contact"} · ${c.phone}</p>
-            </div>
-            <div class="item-actions">
-              <a class="icon-btn call-btn" href="tel:${c.phone}">📞</a>
-              <button class="icon-btn del-btn" onclick="deleteContact(${idx})">✕</button>
-            </div>
-          </div>
-        `).join("");
+        : contacts.map((c, idx) => `<div class="item-card"><div><h4>${c.name}</h4><p>${c.rel || "Contact"} · ${c.phone}</p></div><div class="item-actions"><a class="icon-btn call-btn" href="tel:${c.phone}">📞</a><button class="icon-btn del-btn" onclick="deleteContact(${idx})">✕</button></div></div>`).join("");
     }
-
     window.addContact = () => {
       const name = document.getElementById("cName").value.trim();
       const phone = document.getElementById("cPhone").value.trim();
@@ -1502,57 +1324,41 @@
       if (!name || !phone) return window.showToast("Enter both name and phone.");
       contacts.push({ name, phone, rel });
       localStorage.setItem("lb_contacts", JSON.stringify(contacts));
-      document.getElementById("cName").value = "";
-      document.getElementById("cPhone").value = "";
-      document.getElementById("cRel").value = "";
-      renderContacts();
-      window.showToast("Contact added.");
+      document.getElementById("cName").value = ""; document.getElementById("cPhone").value = ""; document.getElementById("cRel").value = "";
+      renderContacts(); window.showToast("Contact added.");
     };
-
-    window.deleteContact = (idx) => {
-      contacts.splice(idx, 1);
-      localStorage.setItem("lb_contacts", JSON.stringify(contacts));
-      renderContacts();
-    };
-
+    window.deleteContact = (idx) => { contacts.splice(idx, 1); localStorage.setItem("lb_contacts", JSON.stringify(contacts)); renderContacts(); };
     window.pickPhoneContact = async () => {
       if ("contacts" in navigator && "ContactsManager" in window) {
         try {
           const picked = await navigator.contacts.select(["name", "tel"], { multiple: false });
           if (picked.length > 0 && picked[0].tel?.[0]) {
             contacts.push({ name: picked[0].name?.[0] || "Contact", phone: picked[0].tel[0], rel: "Phone Contact" });
-            localStorage.setItem("lb_contacts", JSON.stringify(contacts));
-            renderContacts();
-            window.showToast("Contact imported.");
+            localStorage.setItem("lb_contacts", JSON.stringify(contacts)); renderContacts(); window.showToast("Contact imported.");
           }
         } catch (e) {}
-      } else {
-        window.showToast("Phonebook picker works on Android Chrome. Use manual form below.");
-      }
+      } else window.showToast("Phonebook picker works on Android Chrome.");
     };
 
-   window.toggleDonorStatus = async () => {
+    window.toggleDonorStatus = async () => {
       const on = document.getElementById("donorAvailableSwitch").checked;
       localStorage.setItem("lb_donor_available", on ? "true" : "false");
       await syncDonorToFirestore();
-      window.showToast(on ? "Donor status: AVAILABLE (ON) & Live" : "Donor status: PAUSED (OFF)");
+      window.showToast(on ? "Donor status: AVAILABLE (ON)" : "Donor status: PAUSED (OFF)");
     };
-
     function renderAlerts() {
       document.getElementById("bellCount").textContent = alerts.length;
       document.getElementById("incomingAlertsList").innerHTML = alerts.map(a => `
         <div class="alert-card">
-          <h4>🚨 ${a.type} <span style="font-weight:500;font-size:10px;float:right;">${a.time}</span></h4>
+          <h4>${a.type} <span style="font-weight:500;font-size:10px;float:right;">${a.time}</span></h4>
           <p>${a.note}<br><strong>Exact GPS:</strong> ${a.lat.toFixed(5)}, ${a.lng.toFixed(5)}</p>
           <div class="alert-actions">
-            <a class="btn btn-danger btn-sm" target="_blank" href="https://www.google.com/maps?q=${a.lat},${a.lng}">📍 Open Map</a>
-            <a class="btn btn-dark btn-sm" href="tel:${a.phone}">📞 Call</a>
+            <a class="btn btn-danger btn-sm" target="_blank" href="https://www.google.com/maps?q=${a.lat},${a.lng}">Open Map</a>
+            <a class="btn btn-dark btn-sm" href="tel:${a.phone}">Call</a>
           </div>
-        </div>
-      `).join("");
+        </div>`).join("");
     }
 
-    // --- Profile ---
     function loadProfile() {
       document.getElementById("pName").value = profile.name || "";
       document.getElementById("pPhone").value = profile.phone || "";
@@ -1560,7 +1366,6 @@
       document.getElementById("pBlood").value = profile.blood || "A+";
       updateAvatars();
     }
-
     function updateAvatars() {
       const initials = (profile.name || "LB").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
       ["openProfileBtn", "profilePreview"].forEach(id => {
@@ -1569,20 +1374,13 @@
         else el.textContent = initials;
       });
     }
-
     document.getElementById("profilePicInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        profile.pic = reader.result;
-        localStorage.setItem("lb_profile", JSON.stringify(profile));
-        updateAvatars();
-      };
+      reader.onload = () => { profile.pic = reader.result; localStorage.setItem("lb_profile", JSON.stringify(profile)); updateAvatars(); };
       reader.readAsDataURL(file);
     });
-
-  window.saveProfileDirect = async () => {
+    window.saveProfileDirect = async () => {
       profile.name = document.getElementById("pName").value.trim();
       profile.phone = document.getElementById("pPhone").value.trim();
       profile.email = document.getElementById("pEmail").value.trim();
@@ -1592,49 +1390,22 @@
       await syncDonorToFirestore();
       window.showToast("Profile updated & live in Donor Search!");
     };
-
     window.openInfoModal = (type) => {
-      const title = document.getElementById("infoModalTitle");
-      const body = document.getElementById("infoModalBody");
-      if (type === "rules") {
-        title.textContent = "App Rules & Privacy Policy";
-        body.innerHTML = `<p>1. Use Critical SOS only for genuine emergencies.<br>2. Only the user/patient's exact GPS location is shared during an SOS.<br>3. Donors & NGOs share contact details only, never personal home addresses.</p>`;
-      } else if (type === "about") {
-        title.textContent = "About LifeBridge";
-        body.innerHTML = `<p><strong>LifeBridge</strong> is a modern emergency SOS and hyper-local blood donor network connecting users, NGOs, trusts, camps, and local groups within a 10 km radius.</p>`;
-      } else if (type === "settings") {
-        title.textContent = "General Settings";
-        body.innerHTML = `<p>• Radius: <strong>10 km (Active)</strong><br>• Firebase: <strong>lifebridge-f4023</strong><br>• Auth Mode: <strong>Testing 6-Digit Auto PIN</strong></p>`;
-      } else if (type === "contact") {
-        title.textContent = "Contact Us";
-        body.innerHTML = `<p><strong>Founder:</strong> Mohamed Azghar<br><strong>Email:</strong> <a href="mailto:mohamedazghar55@gmail.com">mohamedazghar55@gmail.com</a><br><strong>Phone:</strong> <a href="tel:+919019855690">+919019855690</a></p>`;
-      }
+      const title = document.getElementById("infoModalTitle"), body = document.getElementById("infoModalBody");
+      if (type === "rules") { title.textContent = "App Rules & Privacy Policy"; body.innerHTML = `<p>1. Use Critical SOS only for genuine emergencies.<br>2. Only the user/patient's exact GPS location is shared during an SOS.<br>3. Donors & NGOs share contact details only.</p>`; }
+      else if (type === "about") { title.textContent = "About LifeBridge"; body.innerHTML = `<p><strong>LifeBridge</strong> is an emergency SOS and hyper-local blood donor network connecting users, NGOs, trusts, and local groups within a 10 km radius.</p>`; }
+      else if (type === "settings") { title.textContent = "General Settings"; body.innerHTML = `<p>• Radius: <strong>10 km</strong><br>• Firebase: <strong>lifebridge-f4023</strong><br>• Auth: <strong>6-Digit Auto PIN (Testing)</strong></p>`; }
+      else if (type === "contact") { title.textContent = "Contact Us"; body.innerHTML = `<p><strong>Founder:</strong> Mohamed Azghar<br><strong>Email:</strong> <a href="mailto:mohamedazghar55@gmail.com">mohamedazghar55@gmail.com</a><br><strong>Phone:</strong> <a href="tel:+919019855690">+919019855690</a></p>`; }
       window.openModal("infoModal");
     };
-
-    window.logoutUser = () => {
-      localStorage.setItem("lb_logged_in", "false");
-      document.getElementById("authScreen").classList.remove("hidden");
-      window.backToAuthStep1();
-      window.showToast("Logged out.");
-    };
-
-    window.deleteAccount = () => {
-      if (confirm("Delete all LifeBridge data from this device?")) {
-        localStorage.clear();
-        location.reload();
-      }
-    };
+    window.logoutUser = () => { localStorage.setItem("lb_logged_in", "false"); document.getElementById("authScreen").classList.remove("hidden"); window.backToAuthStep1(); window.showToast("Logged out."); };
+    window.deleteAccount = () => { if (confirm("Delete all LifeBridge data from this device?")) { localStorage.clear(); location.reload(); } };
 
     // Init
-const savedAvail = localStorage.getItem("lb_donor_available");
+    const savedAvail = localStorage.getItem("lb_donor_available");
     if (savedAvail === "false") document.getElementById("donorAvailableSwitch").checked = false;
     if (isLoggedIn) document.getElementById("authScreen").classList.add("hidden");
-    loadProfile();
-    renderPatientCard();
-    renderContacts();
-    renderAlerts();
-    fetchBackgroundGPS();
+    loadProfile(); renderPatientCard(); renderContacts(); renderAlerts(); fetchBackgroundGPS();
   </script>
 </body>
 </html>
