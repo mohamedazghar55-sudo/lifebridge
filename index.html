@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LifeBridge — Emergency SOS & Blood Network</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --green: #16a34a;
+      --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.06), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: #e2e8f0;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+      overflow-x: hidden;
+    }
+
+    /* Fullscreen Login Overlay */
+    .auth-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 300;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+    .auth-screen.hidden { display: none; }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
+      border: 1px solid var(--border);
+    }
+
+    .auth-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--red), #ef4444);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.28);
+    }
+
+    /* Top Header */
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--red), #ef4444);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+
+    .brand-text h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-text span { font-size: 10.5px; color: var(--teal); font-weight: 600; display: block; margin-top: -1px; }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    .bell-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .bell-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 2px solid #fff;
+    }
+
+    .avatar-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      padding: 14px 14px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view { display: none; flex-direction: column; gap: 12px; }
+    .view.active { display: flex; }
+
+    /* Modern White Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .card-title { font-size: 14px; font-weight: 700; color: var(--text); }
+    .card-sub { font-size: 11px; color: var(--muted); }
+
+    /* Top CTA Banner: Create Group / Org / NGO / Trust */
+    .org-cta-banner {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+    .org-cta-left { display: flex; align-items: center; gap: 11px; }
+    .org-cta-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .org-cta-text h3 { font-size: 13.5px; font-weight: 700; line-height: 1.2; }
+    .org-cta-text p { font-size: 11px; color: #cbd5e1; margin-top: 2px; }
+    .org-cta-btn {
+      background: #0d9488;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Modern Elevated SOS Action Cards (No Heavy Color Blocks) */
+    .sos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .sos-modern-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 13px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.12s ease, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .sos-modern-card:active { transform: scale(0.97); }
+    .sos-modern-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+    }
+    .sos-critical-card::before { background: var(--red); }
+    .sos-safety-card::before { background: var(--amber); }
+
+    .sos-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+    .sos-critical-card .sos-icon-box { background: var(--red-soft); color: var(--red); }
+    .sos-safety-card .sos-icon-box { background: var(--amber-soft); color: var(--amber); }
+
+    .sos-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .sos-critical-card .sos-tag { color: var(--red); }
+    .sos-safety-card .sos-tag { color: var(--amber); }
+
+    .sos-modern-card h3 { font-size: 15px; font-weight: 800; color: var(--text); margin-top: 2px; }
+    .sos-modern-card p { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    /* Patient Details Trigger Card */
+    .patient-trigger-card {
+      background: var(--surface);
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .patient-trigger-card.filled {
+      border-style: solid;
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .pt-left { display: flex; align-items: center; gap: 11px; }
+    .pt-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--red-soft);
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .patient-trigger-card.filled .pt-icon {
+      background: var(--teal);
+      color: #fff;
+      font-size: 13px;
+    }
+    .pt-text h4 { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .pt-text p { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .pt-action {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* Forms & Inputs */
+    label.field-label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+      margin-bottom: 9px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--teal); background: #fff; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row-phone { display: grid; grid-template-columns: 105px 1fr; gap: 8px; }
+
+    .section-divider {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--teal);
+      margin: 10px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 11px; font-size: 11px; border-radius: 10px; width: auto; }
+
+    /* Yes/No Toggle Rows */
+    .yn-list { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 10px; }
+    .yn-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      gap: 8px;
+    }
+    .yn-row span { font-size: 11.5px; font-weight: 600; color: var(--text); }
+    .yn-row.highlight { background: var(--red-soft); border-color: #fecaca; }
+    .yn-row.highlight span { color: #b91c1c; }
+    .yn-toggle { display: flex; gap: 4px; flex-shrink: 0; }
+    .yn-toggle input { display: none; }
+    .yn-toggle label {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .yn-toggle input:checked + label.yes-lbl { background: var(--green); color: #fff; border-color: var(--green); }
+    .yn-toggle input:checked + label.no-lbl { background: #64748b; color: #fff; border-color: #64748b; }
+
+    /* Results & Lists */
+    .list-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .donor-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .item-main h4 { font-size: 13px; font-weight: 700; color: var(--text); }
+    .item-main p { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .phone-line { font-size: 12px; font-weight: 700; color: var(--text); margin-top: 3px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-right: 4px;
+      margin-bottom: 3px;
+    }
+    .tag-red { background: var(--red-soft); color: var(--red); }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-green { background: #dcfce7; color: #166534; }
+
+    .donor-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .action-pill {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .call-pill { background: #dcfce7; color: #166534; }
+    .wa-pill { background: #16a34a; color: #fff; }
+
+    .item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; cursor: pointer; text-decoration: none;
+    }
+    .call-btn { background: #dcfce7; color: #166534; }
+    .del-btn { background: #fee2e2; color: #b91c1c; }
+
+    /* Switch */
+    .switch-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--teal-soft); border: 1px solid #99f6e4;
+      border-radius: 14px; padding: 12px;
+    }
+    .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 34px; transition: 0.25s; }
+    .slider:before {
+      position: absolute; content: ""; height: 20px; width: 20px;
+      left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.25s;
+    }
+    input:checked + .slider { background: var(--green); }
+    input:checked + .slider:before { transform: translateX(22px); }
+
+    /* Alert Card */
+    .alert-card {
+      background: var(--red-soft); border: 1px solid #fecaca;
+      border-radius: 14px; padding: 12px;
+    }
+    .alert-card h4 { color: #b91c1c; font-size: 13px; font-weight: 800; }
+    .alert-card p { font-size: 11px; color: #7f1d1d; margin: 4px 0 8px; line-height: 1.4; }
+    .alert-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+      z-index: 25;
+    }
+    .nav-btn {
+      background: none; border: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 10.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .nav-btn.active { color: var(--red); }
+    .nav-icon { font-size: 18px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface); width: 100%; max-width: 400px;
+      border-radius: 22px; padding: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+      max-height: 90vh; overflow-y: auto;
+    }
+
+    .pin-display {
+      font-size: 28px; font-weight: 800; letter-spacing: 6px;
+      text-align: center; background: var(--red-soft); color: var(--red);
+      border: 2px dashed #f87171; border-radius: 14px;
+      padding: 12px; margin: 12px 0; user-select: none;
+    }
+    .pin-display.teal-pin {
+      color: var(--teal); background: var(--teal-soft); border-color: #2dd4bf;
+    }
+
+    .menu-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 11px 12px; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 6px;
+    }
+    .menu-item.danger { color: var(--red); background: var(--red-soft); border-color: #fecaca; }
+
+    .toast {
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; font-size: 12px; font-weight: 600;
+      padding: 9px 16px; border-radius: 999px; z-index: 400;
+      display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 90%; text-align: center;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- TESTING LOGIN / REGISTER SCREEN (AUTO 6-DIGIT PIN) -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-logo">LB</div>
+      <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.3px;">Welcome to LifeBridge</h2>
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 16px;">Enter your name & phone number to get a 6-digit login PIN (Testing mode — no SMS required).</p>
+
+      <div id="authStep1">
+        <label class="field-label">Full Name *</label>
+        <input type="text" id="loginName" placeholder="e.g., Mohamed Azghar" />
+
+        <label class="field-label">Phone Number with Country Code *</label>
+        <div class="row-phone">
+          <select id="loginCountryCode">
+            <option value="+91" selected>🇮🇳 +91</option>
+            <option value="+966">🇸🇦 +966</option>
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+1">🇺🇸 +1</option>
+          </select>
+          <input type="tel" id="loginPhone" placeholder="9019855690" />
+        </div>
+        <button class="btn btn-primary" style="margin-top:6px;" onclick="generateLoginPin()">Generate 6-Digit PIN & Continue</button>
+      </div>
+
+      <div id="authStep2" style="display:none;">
+        <p style="font-size:12px;color:var(--muted);text-align:center;">Your auto-generated 6-digit verification PIN:</p>
+        <div class="pin-display teal-pin" id="generatedLoginPin">482910</div>
+        <label class="field-label">Enter the 6-Digit PIN Above</label>
+        <input type="text" id="loginPinInput" maxlength="6" inputmode="numeric" placeholder="••••••" style="text-align:center;font-size:20px;font-weight:800;letter-spacing:6px;" />
+        <div class="row-2" style="margin-top:4px;">
+          <button class="btn btn-outline" onclick="backToAuthStep1()">Back</button>
+          <button class="btn btn-primary" onclick="verifyLoginPin()">Verify & Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">LB</div>
+        <div class="brand-text">
+          <h1>LifeBridge</h1>
+          <span>Emergency SOS & Blood Network</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="bell-btn" title="10 km SOS Alarms" onclick="switchTab('alerts', document.querySelector('.nav-btn[data-tab=alerts]'))">
+          🔔
+          <span class="bell-badge" id="bellCount">1</span>
+        </button>
+        <button class="avatar-btn" id="openProfileBtn" title="Profile & Settings">MA</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- TAB 1: HOME (CLEAN MODERN DASHBOARD) -->
+      <section class="view active" id="view-home">
+        <!-- ONLY Place for Org / NGO / Trust / Group Registration -->
+        <div class="org-cta-banner" onclick="openModal('orgModal')">
+          <div class="org-cta-left">
+            <div class="org-cta-icon">🏛️</div>
+            <div class="org-cta-text">
+              <h3>Create Group, Org, NGO or Trust</h3>
+              <p>Register services & join 10 km SOS network</p>
+            </div>
+          </div>
+          <button class="org-cta-btn" type="button">+ Register</button>
+        </div>
+
+        <!-- Modern Elevated SOS Cards (No Flat Color Blocks) -->
+        <div class="sos-grid">
+          <button class="sos-modern-card sos-critical-card" onclick="openCriticalPinModal()">
+            <div class="sos-icon-box">🚨</div>
+            <div>
+              <span class="sos-tag">2-Step PIN Lock</span>
+              <h3>Critical SOS</h3>
+              <p>Alerts Contacts + 10 km radius users & SOS-ready NGOs.</p>
+            </div>
+          </button>
+
+          <button class="sos-modern-card sos-safety-card" onclick="triggerSafetySOS()">
+            <div class="sos-icon-box">🛡️</div>
+            <div>
+              <span class="sos-tag">1-Tap Direct</span>
+              <h3>Safety SOS</h3>
+              <p>Sends live location to your trusted Contacts only.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Clickable Patient Details Card (For Blood Donor Search) -->
+        <div class="patient-trigger-card" id="patientCard" onclick="openModal('patientModal')">
+          <div class="pt-left">
+            <div class="pt-icon" id="ptCardIcon">🩸</div>
+            <div class="pt-text">
+              <h4 id="ptCardTitle">Add Patient Details</h4>
+              <p id="ptCardSub">Tap to fill info for Blood Donor Search</p>
+            </div>
+          </div>
+          <span class="pt-action" id="ptCardBtnLabel">+ Fill</span>
+        </div>
+
+        <!-- Find Blood Donor Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Find Blood Donor</div>
+              <div class="card-sub">NGOs, Trusts, Camps, Groups & Local Donors</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="searchDonors()">Search Matching Donors</button>
+          <div id="homeSearchResults" class="list-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CONTACTS -->
+      <section class="view" id="view-contacts">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Emergency Contact List</div>
+              <div class="card-sub">Receives both Critical SOS & Safety SOS alerts</div>
+            </div>
+            <button class="btn btn-dark btn-sm" onclick="pickPhoneContact()">📱 Phonebook</button>
+          </div>
+          <label class="field-label">Add Contact Manually</label>
+          <div class="row-2">
+            <input type="text" id="cName" placeholder="Full Name" />
+            <input type="tel" id="cPhone" placeholder="Phone (+91...)" />
+          </div>
+          <input type="text" id="cRel" placeholder="Relation (e.g., Brother, Friend, Spouse)" />
+          <button class="btn btn-primary" onclick="addContact()">+ Add to Emergency Circle</button>
+          <div id="contactList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ALARMS (No duplicate Org Register button here) -->
+      <section class="view" id="view-alerts">
+        <div class="card">
+          <div class="switch-row">
+            <div>
+              <div style="font-size:13px;font-weight:700;">Blood Donor Availability</div>
+              <div style="font-size:11px;color:#0f766e;">Turn ON to appear in local searches</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="donorAvailableSwitch" checked onchange="toggleDonorStatus()" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Live 10 km SOS Alarms</div>
+              <div class="card-sub">Only patient/user exact location is shown here</div>
+            </div>
+          </div>
+          <div id="incomingAlertsList" class="list-stack"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROFILE (No duplicate Org Register option here) -->
+      <section class="view" id="view-profile">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">My Profile</div>
+              <div class="card-sub">Verified & saved</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+            <div class="avatar-btn" style="width:54px;height:54px;font-size:17px;border-radius:16px;" id="profilePreview">MA</div>
+            <div style="flex:1;">
+              <label class="field-label">Profile Picture</label>
+              <input type="file" accept="image/*" id="profilePicInput" style="margin-bottom:0;padding:6px;font-size:11px;" />
+            </div>
+          </div>
+          <label class="field-label">Full Name</label>
+          <input type="text" id="pName" />
+          <div class="row-2">
+            <div>
+              <label class="field-label">Phone Number</label>
+              <input type="tel" id="pPhone" />
+            </div>
+            <div>
+              <label class="field-label">Blood Group</label>
+              <select id="pBlood">
+                <option value="A+">A+</option><option value="A-">A-</option>
+                <option value="B+">B+</option><option value="B-">B-</option>
+                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                <option value="O+">O+</option><option value="O-">O-</option>
+              </select>
+            </div>
+          </div>
+          <label class="field-label">Email Address (Optional)</label>
+          <input type="email" id="pEmail" placeholder="name@example.com" />
+          <button class="btn btn-primary" onclick="saveProfileDirect()">Update Profile</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:8px;">App Menu & Settings</div>
+          <div class="menu-item" onclick="openInfoModal('rules')"><span>App Rules & Terms</span><span>›</span></div>
+          <div class="menu-item" onclick="openInfoModal('about')"><span>About App & About Us</span><span>›</span></div>
+          <div class="menu-item" onclick="openInfoModal('settings')"><span>General Settings</span><span>›</span></div>
+          <div class="menu-item" onclick="openInfoModal('contact')"><span>Contact Us</span><span>›</span></div>
+          <div class="menu-item" onclick="logoutUser()"><span>Logout</span><span>›</span></div>
+          <div class="menu-item danger" onclick="deleteAccount()"><span>Delete Account</span><span>›</span></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Nav: Leftmost tab is now HOME -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home', this)">
+        <span class="nav-icon">🏠</span><span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="contacts" onclick="switchTab('contacts', this)">
+        <span class="nav-icon">👥</span><span>Contacts</span>
+      </button>
+      <button class="nav-btn" data-tab="alerts" onclick="switchTab('alerts', this)">
+        <span class="nav-icon">🔔</span><span>Alarms</span>
+      </button>
+      <button class="nav-btn" data-tab="profile" onclick="switchTab('profile', this)">
+        <span class="nav-icon">👤</span><span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Patient Details -->
+  <div class="modal-backdrop" id="patientModal">
+    <div class="modal-box">
+      <h3 style="font-size:17px;font-weight:800;color:var(--teal);">Patient Details</h3>
+      <p style="font-size:12px;color:var(--muted);margin:4px 0 12px;">Fill patient information to search matching blood donors, NGOs & groups.</p>
+      <label class="field-label">Patient Name *</label>
+      <input type="text" id="ptName" placeholder="Enter patient full name" />
+      <div class="row-2">
+        <div>
+          <label class="field-label">Required Blood Group *</label>
+          <select id="ptBloodGroup">
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Units Needed</label>
+          <input type="text" id="ptUnits" placeholder="e.g., 2 Units" />
+        </div>
+      </div>
+      <label class="field-label">Hospital / Area / Landmark *</label>
+      <input type="text" id="ptHospital" placeholder="Hospital name & city/area" />
+      <label class="field-label">Extra Note (Optional)</label>
+      <input type="text" id="ptNote" placeholder="e.g., Urgent today" />
+      <div class="row-2" style="margin-top:6px;">
+        <button class="btn btn-outline" onclick="closeModal('patientModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="savePatientDetails()">Save Details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Modern Master Registration (Structured Address Proof + Yes/No Ticks) -->
+  <div class="modal-backdrop" id="orgModal">
+    <div class="modal-box">
+      <h3 style="font-size:17px;font-weight:800;color:var(--text);">Create Group, Org, NGO or Trust</h3>
+      <p style="font-size:11.5px;color:var(--muted);margin:3px 0 10px;">Complete your profile & structured address proof below.</p>
+
+      <div class="section-divider">1. Basic Identity</div>
+      <label class="field-label">Entity Type *</label>
+      <select id="orgType" onchange="updateOrgFormFields()">
+        <option value="NGO">NGO (Non-Governmental Org)</option>
+        <option value="Organization">Organization / Hospital / Blood Bank</option>
+        <option value="Trust">Trust / Welfare Foundation</option>
+        <option value="Group">Local Volunteer Group</option>
+      </select>
+
+      <label class="field-label" id="orgNameLabel">Official Name *</label>
+      <input type="text" id="orgName" placeholder="Enter official name" />
+
+      <div id="ngoOrgFields">
+        <label class="field-label">Govt. Registration / Certificate Number *</label>
+        <input type="text" id="orgCert" placeholder="e.g., REG/NGO/2026/12345" />
+        <label class="field-label">Upload Certificate / License File (Optional)</label>
+        <input type="file" id="orgCertFile" accept="image/*,.pdf" style="padding:6px;font-size:11px;" />
+      </div>
+
+      <div id="localGroupFields" style="display:none;">
+        <div class="row-2">
+          <div>
+            <label class="field-label">Registration Status</label>
+            <select id="grpRegStatus">
+              <option value="Unregistered">Unregistered</option>
+              <option value="Registered">Registered</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Members (Optional)</label>
+            <input type="number" id="grpMembers" placeholder="e.g., 25" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label class="field-label">Contact Phone *</label>
+          <input type="tel" id="orgPhone" placeholder="+91..." />
+        </div>
+        <div>
+          <label class="field-label">Blood Groups</label>
+          <select id="orgBlood">
+            <option value="ALL">All Groups</option>
+            <option value="A+">A+</option><option value="A-">A-</option>
+            <option value="B+">B+</option><option value="B-">B-</option>
+            <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            <option value="O+">O+</option><option value="O-">O-</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- STRUCTURED ADDRESS PROOF -->
+      <div class="section-divider">2. Address Proof (Structured)</div>
+      <div class="row-2">
+        <div>
+          <label class="field-label">Country *</label>
+          <select id="orgCountry">
+            <option value="India" selected>India</option>
+            <option value="Saudi Arabia">Saudi Arabia</option>
+            <option value="UAE">UAE</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Region / State *</label>
+          <select id="orgState">
+            <option value="">Select State</option>
+            <option value="Andhra Pradesh">Andhra Pradesh</option>
+            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+            <option value="Assam">Assam</option>
+            <option value="Bihar">Bihar</option>
+            <option value="Chhattisgarh">Chhattisgarh</option>
+            <option value="Goa">Goa</option>
+            <option value="Gujarat">Gujarat</option>
+            <option value="Haryana">Haryana</option>
+            <option value="Himachal Pradesh">Himachal Pradesh</option>
+            <option value="Jharkhand">Jharkhand</option>
+            <option value="Karnataka" selected>Karnataka</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Manipur">Manipur</option>
+            <option value="Meghalaya">Meghalaya</option>
+            <option value="Mizoram">Mizoram</option>
+            <option value="Nagaland">Nagaland</option>
+            <option value="Odisha">Odisha</option>
+            <option value="Punjab">Punjab</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Sikkim">Sikkim</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Telangana">Telangana</option>
+            <option value="Tripura">Tripura</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Uttarakhand">Uttarakhand</option>
+            <option value="West Bengal">West Bengal</option>
+            <option value="Delhi (NCT)">Delhi (NCT)</option>
+            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+            <option value="Ladakh">Ladakh</option>
+            <option value="Chandigarh">Chandigarh</option>
+            <option value="Puducherry">Puducherry</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label class="field-label">District *</label>
+          <input type="text" id="orgDistrict" placeholder="e.g., Davangere" />
+        </div>
+        <div>
+          <label class="field-label">Sub-district / Taluk *</label>
+          <input type="text" id="orgTaluk" placeholder="e.g., Channagiri" />
+        </div>
+      </div>
+
+      <label class="field-label">Address (Area / Street / Village) *</label>
+      <input type="text" id="orgAddress" placeholder="e.g., Main Road, Nallur Village" />
+
+      <div class="section-divider">3. Services & 10 km SOS Readiness</div>
+      <div class="yn-list">
+        <div class="yn-row">
+          <span>🩸 Blood Donation / Blood Bank</span>
+          <div class="yn-toggle">
+            <input type="radio" name="svcBlood" id="svcBloodY" value="Yes" checked><label for="svcBloodY" class="yes-lbl">Yes</label>
+            <input type="radio" name="svcBlood" id="svcBloodN" value="No"><label for="svcBloodN" class="no-lbl">No</label>
+          </div>
+        </div>
+        <div class="yn-row">
+          <span>🚑 Medical / Ambulance Help</span>
+          <div class="yn-toggle">
+            <input type="radio" name="svcMed" id="svcMedY" value="Yes"><label for="svcMedY" class="yes-lbl">Yes</label>
+            <input type="radio" name="svcMed" id="svcMedN" value="No" checked><label for="svcMedN" class="no-lbl">No</label>
+          </div>
+        </div>
+        <div class="yn-row">
+          <span>💰 Financial / Medical Aid</span>
+          <div class="yn-toggle">
+            <input type="radio" name="svcFin" id="svcFinY" value="Yes"><label for="svcFinY" class="yes-lbl">Yes</label>
+            <input type="radio" name="svcFin" id="svcFinN" value="No" checked><label for="svcFinN" class="no-lbl">No</label>
+          </div>
+        </div>
+        <div class="yn-row">
+          <span>⛺ Blood / Health Camps</span>
+          <div class="yn-toggle">
+            <input type="radio" name="svcCamp" id="svcCampY" value="Yes"><label for="svcCampY" class="yes-lbl">Yes</label>
+            <input type="radio" name="svcCamp" id="svcCampN" value="No" checked><label for="svcCampN" class="no-lbl">No</label>
+          </div>
+        </div>
+        <div class="yn-row">
+          <span>🕒 24/7 Emergency Available</span>
+          <div class="yn-toggle">
+            <input type="radio" name="svc247" id="svc247Y" value="Yes" checked><label for="svc247Y" class="yes-lbl">Yes</label>
+            <input type="radio" name="svc247" id="svc247N" value="No"><label for="svc247N" class="no-lbl">No</label>
+          </div>
+        </div>
+        <div class="yn-row highlight">
+          <span>🚨 Join 10 km Critical SOS Alarms?</span>
+          <div class="yn-toggle">
+            <input type="radio" name="svcSOS" id="svcSOSY" value="Yes" checked><label for="svcSOSY" class="yes-lbl">Yes</label>
+            <input type="radio" name="svcSOS" id="svcSOSN" value="No"><label for="svcSOSN" class="no-lbl">No</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2" style="margin-top:8px;">
+        <button class="btn btn-outline" onclick="closeModal('orgModal')">Cancel</button>
+        <button class="btn btn-primary" onclick="saveOrgRegistration()">Register & Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: 2-Step Critical SOS PIN Confirmation -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal-box">
+      <h3 style="font-size:17px;font-weight:800;color:var(--red);">Confirm Critical SOS</h3>
+      <p style="font-size:12px;color:var(--muted);margin-top:4px;">
+        Shares your <strong>exact live location</strong> with Emergency Contacts + <strong>10 km radius</strong> (Users & SOS-Ready NGOs):
+      </p>
+      <div class="pin-display" id="generatedPin">4829</div>
+      <label class="field-label">Emergency Type</label>
+      <select id="criticalType">
+        <option value="Accident / Trauma">Accident / Trauma</option>
+        <option value="Medical Emergency">Medical Emergency</option>
+        <option value="Urgent Blood Need">Urgent Blood Need</option>
+      </select>
+      <label class="field-label">Enter the 4-Digit Code Above</label>
+      <input type="text" id="pinInput" maxlength="4" inputmode="numeric" placeholder="Enter 4-digit PIN" style="text-align:center;font-size:18px;font-weight:700;letter-spacing:4px;" />
+      <div class="row-2">
+        <button class="btn btn-outline" onclick="closeModal('pinModal')">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmCriticalSOS()">Send SOS Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: App Info -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-box">
+      <h3 id="infoModalTitle" style="font-size:16px;font-weight:800;margin-bottom:8px;">Info</h3>
+      <div id="infoModalBody" style="font-size:12px;line-height:1.5;color:var(--text);"></div>
+      <button class="btn btn-dark" style="margin-top:14px;" onclick="closeModal('infoModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBtXpd8JuwqifqmODWz10QbjQUXiurwweg",
+      authDomain: "lifebridge-f4023.firebaseapp.com",
+      projectId: "lifebridge-f4023",
+      storageBucket: "lifebridge-f4023.firebasestorage.app",
+      messagingSenderId: "183426558308",
+      appId: "1:183426558308:web:e8e4f98df67fc31a98f271",
+      measurementId: "G-V25MLZWYTR"
+    };
+
+    let db = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+    } catch (e) {
+      console.warn("Firebase init fallback to localStorage:", e);
+    }
+
+    // --- State ---
+    let currentCoords = { lat: 14.0853, lng: 75.9255 };
+    let currentPin = "";
+    let loginPin = "";
+    let savedPatient = JSON.parse(localStorage.getItem("lb_patient")) || null;
+    let isLoggedIn = localStorage.getItem("lb_logged_in") === "true";
+
+    const defaultDirectory = [
+      { type: "NGO", name: "Red Cross Blood Wing", blood: "ALL", dist: "1.8 km", phone: "+919000011111", services: ["Blood", "Medical", "24/7"], sosReady: true, meta: "Karnataka · Davangere" },
+      { type: "Group", name: "Davangere Youth Blood Donors", blood: "A+", dist: "2.4 km", phone: "+919000022222", services: ["Blood", "Camps"], sosReady: true, meta: "Unregistered · 40 members" },
+      { type: "Donor", name: "Rahul K. (Available)", blood: "A+", dist: "3.1 km", phone: "+919000033333", services: ["Blood"], sosReady: false, meta: "Local Donor" },
+      { type: "Trust", name: "LifeSaver Community Trust", blood: "ALL", dist: "4.2 km", phone: "+919000055555", services: ["Blood", "Financial Aid"], sosReady: true, meta: "Karnataka · Channagiri" }
+    ];
+
+    let registeredOrgs = JSON.parse(localStorage.getItem("lb_orgs")) || [];
+    let directory = [...registeredOrgs, ...defaultDirectory];
+
+    let contacts = JSON.parse(localStorage.getItem("lb_contacts")) || [
+      { name: "Emergency Family", phone: "+919019855690", rel: "Primary" }
+    ];
+
+    let alerts = JSON.parse(localStorage.getItem("lb_alerts")) || [
+      {
+        id: 1,
+        type: "Medical Emergency",
+        note: "Demo Alert — User needs immediate assistance",
+        lat: 14.0861,
+        lng: 75.9280,
+        phone: "+919019855690",
+        time: "Just now"
+      }
+    ];
+
+    let profile = JSON.parse(localStorage.getItem("lb_profile")) || {
+      name: "Mohamed Azghar",
+      phone: "+919019855690",
+      email: "mohamedazghar55@gmail.com",
+      blood: "A+",
+      pic: ""
+    };
+
+    // --- UI Helpers ---
+    window.showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2800);
+    };
+
+    window.switchTab = (tabId, btn) => {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-" + tabId).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    };
+
+    window.openModal = (id) => document.getElementById(id).classList.add("open");
+    window.closeModal = (id) => document.getElementById(id).classList.remove("open");
+
+    document.getElementById("openProfileBtn").onclick = () => {
+      window.switchTab("profile", document.querySelector('.nav-btn[data-tab="profile"]'));
+    };
+
+    // --- Silent Background GPS (Not Shown on Dashboard) ---
+    function fetchBackgroundGPS() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          currentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        },
+        () => {}
+      );
+    }
+
+    // --- Auto 6-Digit Login Gate ---
+    window.generateLoginPin = () => {
+      const name = document.getElementById("loginName").value.trim();
+      const code = document.getElementById("loginCountryCode").value;
+      const phone = document.getElementById("loginPhone").value.trim();
+      if (!name || phone.length < 7) {
+        window.showToast("Enter your full name and valid phone number.");
+        return;
+      }
+      loginPin = String(Math.floor(100000 + Math.random() * 900000));
+      document.getElementById("generatedLoginPin").textContent = loginPin;
+      document.getElementById("loginPinInput").value = "";
+      document.getElementById("authStep1").style.display = "none";
+      document.getElementById("authStep2").style.display = "block";
+      profile.name = name;
+      profile.phone = code + phone.replace(/\D/g, "");
+    };
+
+    window.backToAuthStep1 = () => {
+      document.getElementById("authStep2").style.display = "none";
+      document.getElementById("authStep1").style.display = "block";
+    };
+
+    window.verifyLoginPin = () => {
+      const entered = document.getElementById("loginPinInput").value.trim();
+      if (entered !== loginPin) {
+        window.showToast("Incorrect 6-digit PIN. Try again.");
+        return;
+      }
+      localStorage.setItem("lb_logged_in", "true");
+      localStorage.setItem("lb_profile", JSON.stringify(profile));
+      document.getElementById("authScreen").classList.add("hidden");
+      loadProfile();
+      window.showToast("Logged in successfully!");
+    };
+
+    // --- Patient Details Card ---
+    function renderPatientCard() {
+      const card = document.getElementById("patientCard");
+      const icon = document.getElementById("ptCardIcon");
+      const title = document.getElementById("ptCardTitle");
+      const sub = document.getElementById("ptCardSub");
+      const btn = document.getElementById("ptCardBtnLabel");
+
+      if (savedPatient && savedPatient.name && savedPatient.hospital) {
+        card.classList.add("filled");
+        icon.textContent = savedPatient.blood;
+        title.textContent = savedPatient.name;
+        sub.textContent = `${savedPatient.hospital}${savedPatient.units ? " · " + savedPatient.units : ""}`;
+        btn.textContent = "Edit";
+        document.getElementById("ptName").value = savedPatient.name;
+        document.getElementById("ptBloodGroup").value = savedPatient.blood;
+        document.getElementById("ptUnits").value = savedPatient.units || "";
+        document.getElementById("ptHospital").value = savedPatient.hospital;
+        document.getElementById("ptNote").value = savedPatient.note || "";
+      } else {
+        card.classList.remove("filled");
+        icon.textContent = "🩸";
+        title.textContent = "Add Patient Details";
+        sub.textContent = "Tap to fill info for Blood Donor Search";
+        btn.textContent = "+ Fill";
+      }
+    }
+
+    window.savePatientDetails = () => {
+      const name = document.getElementById("ptName").value.trim();
+      const blood = document.getElementById("ptBloodGroup").value;
+      const units = document.getElementById("ptUnits").value.trim();
+      const hospital = document.getElementById("ptHospital").value.trim();
+      const note = document.getElementById("ptNote").value.trim();
+      if (!name || !hospital) {
+        window.showToast("Please enter Patient Name & Hospital/Area.");
+        return;
+      }
+      savedPatient = { name, blood, units, hospital, note };
+      localStorage.setItem("lb_patient", JSON.stringify(savedPatient));
+      renderPatientCard();
+      window.closeModal("patientModal");
+      window.showToast("Patient details saved!");
+    };
+
+    // --- Org / NGO / Trust / Group Master Register ---
+    window.updateOrgFormFields = () => {
+      const type = document.getElementById("orgType").value;
+      const ngoFields = document.getElementById("ngoOrgFields");
+      const grpFields = document.getElementById("localGroupFields");
+      const label = document.getElementById("orgNameLabel");
+      if (type === "Group") {
+        ngoFields.style.display = "none";
+        grpFields.style.display = "block";
+        label.textContent = "Local Group Name *";
+      } else {
+        ngoFields.style.display = "block";
+        grpFields.style.display = "none";
+        label.textContent = type + " Name *";
+      }
+    };
+
+    function getRadioVal(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value === "Yes" : false;
+    }
+
+    window.saveOrgRegistration = async () => {
+      const type = document.getElementById("orgType").value;
+      const name = document.getElementById("orgName").value.trim();
+      const phone = document.getElementById("orgPhone").value.trim();
+      const blood = document.getElementById("orgBlood").value;
+      const country = document.getElementById("orgCountry").value;
+      const state = document.getElementById("orgState").value;
+      const district = document.getElementById("orgDistrict").value.trim();
+      const taluk = document.getElementById("orgTaluk").value.trim();
+      const address = document.getElementById("orgAddress").value.trim();
+
+      if (!name || !phone || !state || !district || !taluk || !address) {
+        window.showToast("Please complete all required identity & address proof fields.");
+        return;
+      }
+
+      let cert = "";
+      let meta = `${state}, ${district}, ${taluk} · ${address}`;
+      if (type === "Group") {
+        const reg = document.getElementById("grpRegStatus").value;
+        const mem = document.getElementById("grpMembers").value.trim();
+        meta = `${reg}${mem ? " · " + mem + " members" : ""} · ${meta}`;
+      } else {
+        cert = document.getElementById("orgCert").value.trim();
+        if (!cert) {
+          window.showToast("Enter Govt. Registration / Certificate Number.");
+          return;
+        }
+        meta = `Cert: ${cert} · ${meta}`;
+      }
+
+      const services = [];
+      if (getRadioVal("svcBlood")) services.push("Blood");
+      if (getRadioVal("svcMed")) services.push("Medical");
+      if (getRadioVal("svcFin")) services.push("Financial Aid");
+      if (getRadioVal("svcCamp")) services.push("Camps");
+      if (getRadioVal("svc247")) services.push("24/7");
+      const sosReady = getRadioVal("svcSOS");
+
+      const newEntry = {
+        type, name, blood, dist: "Nearby", phone,
+        country, state, district, taluk, address, cert,
+        services, sosReady, meta, createdAt: Date.now()
+      };
+
+      registeredOrgs.unshift(newEntry);
+      localStorage.setItem("lb_orgs", JSON.stringify(registeredOrgs));
+      directory = [...registeredOrgs, ...defaultDirectory];
+
+      if (db) {
+        try { await addDoc(collection(db, "organizations"), newEntry); }
+        catch (err) { console.warn("Firestore write skipped (check rules):", err); }
+      }
+
+      window.closeModal("orgModal");
+      window.showToast(sosReady ? `${name} registered & joined 10 km SOS Network!` : `${name} registered!`);
+    };
+
+    // --- 2-Step Critical SOS ---
+    window.openCriticalPinModal = () => {
+      currentPin = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("generatedPin").textContent = currentPin;
+      document.getElementById("pinInput").value = "";
+      window.openModal("pinModal");
+    };
+
+    window.confirmCriticalSOS = async () => {
+      if (document.getElementById("pinInput").value.trim() !== currentPin) {
+        window.showToast("Incorrect 4-digit PIN.");
+        return;
+      }
+      const type = document.getElementById("criticalType").value;
+      const mapUrl = `https://www.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}`;
+      const sosReadyCount = directory.filter(d => d.sosReady).length;
+
+      const newAlert = {
+        id: Date.now(),
+        type,
+        note: `Sent by ${profile.name} (${profile.blood}) to Contacts + ${sosReadyCount} SOS-Ready Orgs`,
+        lat: currentCoords.lat,
+        lng: currentCoords.lng,
+        phone: profile.phone,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+
+      alerts.unshift(newAlert);
+      localStorage.setItem("lb_alerts", JSON.stringify(alerts));
+      renderAlerts();
+      if (db) {
+        try { await addDoc(collection(db, "sos_alerts"), newAlert); }
+        catch (err) { console.warn("Firestore alert write skipped:", err); }
+      }
+
+      window.closeModal("pinModal");
+      window.showToast(`🚨 Critical SOS sent to Contacts & ${sosReadyCount} SOS-Ready Orgs!`);
+
+      if (contacts.length > 0) {
+        const msg = encodeURIComponent(`🚨 CRITICAL SOS (${type})\nUser: ${profile.name} (${profile.blood})\nExact Location: ${mapUrl}`);
+        window.open(`https://wa.me/${contacts[0].phone.replace(/\D/g, "")}?text=${msg}`, "_blank");
+      }
+    };
+
+    // --- 1-Tap Safety SOS ---
+    window.triggerSafetySOS = () => {
+      if (contacts.length === 0) {
+        window.showToast("Add at least 1 emergency contact first.");
+        return;
+      }
+      const mapUrl = `https://www.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}`;
+      window.showToast("🛡️ Safety SOS sent to Contacts ONLY!");
+      const msg = encodeURIComponent(`⚠️ SAFETY SOS!\nI feel unsafe and need help.\nLive Location: ${mapUrl}`);
+      window.open(`https://wa.me/${contacts[0].phone.replace(/\D/g, "")}?text=${msg}`, "_blank");
+    };
+
+    // --- Blood Donor Search ---
+    window.searchDonors = () => {
+      if (!savedPatient || !savedPatient.name || !savedPatient.hospital) {
+        window.showToast("Fill Patient Details first!");
+        window.openModal("patientModal");
+        return;
+      }
+      const container = document.getElementById("homeSearchResults");
+      const matches = directory.filter(d => d.blood === savedPatient.blood || d.blood === "ALL");
+      const mapUrl = `https://www.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}`;
+
+      const waMsg = encodeURIComponent(
+        `🩸 URGENT BLOOD REQUIREMENT\nPatient: ${savedPatient.name}\nBlood Group: ${savedPatient.blood}\n` +
+        (savedPatient.units ? `Units: ${savedPatient.units}\n` : "") +
+        `Hospital/Area: ${savedPatient.hospital}\n` +
+        (savedPatient.note ? `Note: ${savedPatient.note}\n` : "") +
+        `Location: ${mapUrl}\nContact: ${profile.phone}`
+      );
+
+      container.innerHTML = matches.map(d => `
+        <div class="donor-card">
+          <div class="item-main">
+            <div>
+              <span class="tag ${d.type === 'NGO' || d.type === 'Organization' || d.type === 'Trust' ? 'tag-teal' : (d.type === 'Group' ? 'tag-amber' : 'tag-red')}">${d.type}</span>
+              <span class="tag tag-amber">${d.blood === 'ALL' ? 'All Groups' : d.blood}</span>
+              ${d.sosReady ? '<span class="tag tag-green">🚨 SOS Ready</span>' : ''}
+            </div>
+            <h4>${d.name}</h4>
+            <p>${d.meta ? d.meta + " · " : ""}Approx. ${d.dist}</p>
+            ${d.services && d.services.length ? `<p style="margin-top:2px;"><strong>Services:</strong> ${d.services.join(", ")}</p>` : ""}
+            <div class="phone-line">📞 ${d.phone}</div>
+          </div>
+          <div class="donor-btns">
+            <a class="action-pill call-pill" href="tel:${d.phone}">📞 Direct Call</a>
+            <a class="action-pill wa-pill" target="_blank" href="https://wa.me/${d.phone.replace(/\D/g, '')}?text=${waMsg}">💬 WhatsApp Req</a>
+          </div>
+        </div>
+      `).join("");
+      window.showToast(`Found ${matches.length} matches for ${savedPatient.blood}`);
+    };
+
+    // --- Contacts ---
+    function renderContacts() {
+      const list = document.getElementById("contactList");
+      list.innerHTML = contacts.length === 0
+        ? `<p style="font-size:12px;color:var(--muted);margin-top:8px;">No contacts added yet.</p>`
+        : contacts.map((c, idx) => `
+          <div class="item-card">
+            <div class="item-main">
+              <h4>${c.name}</h4>
+              <p>${c.rel || "Contact"} · ${c.phone}</p>
+            </div>
+            <div class="item-actions">
+              <a class="icon-btn call-btn" href="tel:${c.phone}">📞</a>
+              <button class="icon-btn del-btn" onclick="deleteContact(${idx})">✕</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    window.addContact = () => {
+      const name = document.getElementById("cName").value.trim();
+      const phone = document.getElementById("cPhone").value.trim();
+      const rel = document.getElementById("cRel").value.trim();
+      if (!name || !phone) return window.showToast("Enter both name and phone.");
+      contacts.push({ name, phone, rel });
+      localStorage.setItem("lb_contacts", JSON.stringify(contacts));
+      document.getElementById("cName").value = "";
+      document.getElementById("cPhone").value = "";
+      document.getElementById("cRel").value = "";
+      renderContacts();
+      window.showToast("Contact added.");
+    };
+
+    window.deleteContact = (idx) => {
+      contacts.splice(idx, 1);
+      localStorage.setItem("lb_contacts", JSON.stringify(contacts));
+      renderContacts();
+    };
+
+    window.pickPhoneContact = async () => {
+      if ("contacts" in navigator && "ContactsManager" in window) {
+        try {
+          const picked = await navigator.contacts.select(["name", "tel"], { multiple: false });
+          if (picked.length > 0 && picked[0].tel?.[0]) {
+            contacts.push({ name: picked[0].name?.[0] || "Contact", phone: picked[0].tel[0], rel: "Phone Contact" });
+            localStorage.setItem("lb_contacts", JSON.stringify(contacts));
+            renderContacts();
+            window.showToast("Contact imported.");
+          }
+        } catch (e) {}
+      } else {
+        window.showToast("Phonebook picker works on Android Chrome. Use manual form below.");
+      }
+    };
+
+    window.toggleDonorStatus = () => {
+      const on = document.getElementById("donorAvailableSwitch").checked;
+      window.showToast(on ? "Donor status: AVAILABLE (ON)" : "Donor status: PAUSED (OFF)");
+    };
+
+    function renderAlerts() {
+      document.getElementById("bellCount").textContent = alerts.length;
+      document.getElementById("incomingAlertsList").innerHTML = alerts.map(a => `
+        <div class="alert-card">
+          <h4>🚨 ${a.type} <span style="font-weight:500;font-size:10px;float:right;">${a.time}</span></h4>
+          <p>${a.note}<br><strong>Exact GPS:</strong> ${a.lat.toFixed(5)}, ${a.lng.toFixed(5)}</p>
+          <div class="alert-actions">
+            <a class="btn btn-danger btn-sm" target="_blank" href="https://www.google.com/maps?q=${a.lat},${a.lng}">📍 Open Map</a>
+            <a class="btn btn-dark btn-sm" href="tel:${a.phone}">📞 Call</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // --- Profile ---
+    function loadProfile() {
+      document.getElementById("pName").value = profile.name || "";
+      document.getElementById("pPhone").value = profile.phone || "";
+      document.getElementById("pEmail").value = profile.email || "";
+      document.getElementById("pBlood").value = profile.blood || "A+";
+      updateAvatars();
+    }
+
+    function updateAvatars() {
+      const initials = (profile.name || "LB").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      ["openProfileBtn", "profilePreview"].forEach(id => {
+        const el = document.getElementById(id);
+        if (profile.pic) el.innerHTML = `<img src="${profile.pic}" alt="Profile" />`;
+        else el.textContent = initials;
+      });
+    }
+
+    document.getElementById("profilePicInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        profile.pic = reader.result;
+        localStorage.setItem("lb_profile", JSON.stringify(profile));
+        updateAvatars();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    window.saveProfileDirect = () => {
+      profile.name = document.getElementById("pName").value.trim();
+      profile.phone = document.getElementById("pPhone").value.trim();
+      profile.email = document.getElementById("pEmail").value.trim();
+      profile.blood = document.getElementById("pBlood").value;
+      localStorage.setItem("lb_profile", JSON.stringify(profile));
+      updateAvatars();
+      window.showToast("Profile updated!");
+    };
+
+    window.openInfoModal = (type) => {
+      const title = document.getElementById("infoModalTitle");
+      const body = document.getElementById("infoModalBody");
+      if (type === "rules") {
+        title.textContent = "App Rules & Privacy Policy";
+        body.innerHTML = `<p>1. Use Critical SOS only for genuine emergencies.<br>2. Only the user/patient's exact GPS location is shared during an SOS.<br>3. Donors & NGOs share contact details only, never personal home addresses.</p>`;
+      } else if (type === "about") {
+        title.textContent = "About LifeBridge";
+        body.innerHTML = `<p><strong>LifeBridge</strong> is a modern emergency SOS and hyper-local blood donor network connecting users, NGOs, trusts, camps, and local groups within a 10 km radius.</p>`;
+      } else if (type === "settings") {
+        title.textContent = "General Settings";
+        body.innerHTML = `<p>• Radius: <strong>10 km (Active)</strong><br>• Firebase: <strong>lifebridge-f4023</strong><br>• Auth Mode: <strong>Testing 6-Digit Auto PIN</strong></p>`;
+      } else if (type === "contact") {
+        title.textContent = "Contact Us";
+        body.innerHTML = `<p><strong>Founder:</strong> Mohamed Azghar<br><strong>Email:</strong> <a href="mailto:mohamedazghar55@gmail.com">mohamedazghar55@gmail.com</a><br><strong>Phone:</strong> <a href="tel:+919019855690">+919019855690</a></p>`;
+      }
+      window.openModal("infoModal");
+    };
+
+    window.logoutUser = () => {
+      localStorage.setItem("lb_logged_in", "false");
+      document.getElementById("authScreen").classList.remove("hidden");
+      window.backToAuthStep1();
+      window.showToast("Logged out.");
+    };
+
+    window.deleteAccount = () => {
+      if (confirm("Delete all LifeBridge data from this device?")) {
+        localStorage.clear();
+        location.reload();
+      }
+    };
+
+    // Init
+    if (isLoggedIn) document.getElementById("authScreen").classList.add("hidden");
+    loadProfile();
+    renderPatientCard();
+    renderContacts();
+    renderAlerts();
+    fetchBackgroundGPS();
+  </script>
+</body>
+</html>
