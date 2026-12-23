@@ -1221,6 +1221,49 @@
       document.getElementById("pinInput").value = "";
       window.openModal("pinModal");
     };
+// --- SOS Voice Alert (Mute/Unmute inside the Notification Card itself) ---
+    let voiceMuted = localStorage.getItem("lb_voice_muted") === "true";
+
+    window.toggleVoiceAlert = () => {
+      voiceMuted = !voiceMuted;
+      localStorage.setItem("lb_voice_muted", voiceMuted ? "true" : "false");
+      if (voiceMuted && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      renderAlerts();
+      window.showToast(voiceMuted ? "Voice alert muted" : "Voice alert unmuted");
+    };
+
+    function playSOSVoiceAlert() {
+      if (voiceMuted) return;
+
+      // Short Alarm Beep
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.35, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.35);
+      } catch (e) {}
+
+      // Exact Short Voice Line
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance(
+          "Attention please. This is an emergency SOS. Someone nearby needs your help. Please contact."
+        );
+        msg.lang = "en-US";
+        msg.rate = 0.95;
+        msg.pitch = 1.05;
+        msg.volume = 1;
+        window.speechSynthesis.speak(msg);
+      }
+    }
     window.confirmCriticalSOS = async () => {
       if (document.getElementById("pinInput").value.trim() !== currentPin) return window.showToast("Incorrect 4-digit PIN.");
       const type = document.getElementById("criticalType").value;
@@ -1233,6 +1276,7 @@
       alerts.unshift(newAlert);
       localStorage.setItem("lb_alerts", JSON.stringify(alerts));
       renderAlerts();
+playSOSVoiceAlert();
       if (db) { try { await addDoc(collection(db, "sos_alerts"), newAlert); } catch (e) {} }
       window.closeModal("pinModal");
       window.showToast("Critical SOS sent to Contacts & 10 km radius!");
@@ -1346,7 +1390,7 @@
       await syncDonorToFirestore();
       window.showToast(on ? "Donor status: AVAILABLE (ON)" : "Donor status: PAUSED (OFF)");
     };
-    function renderAlerts() {
+   function renderAlerts() {
       document.getElementById("bellCount").textContent = alerts.length;
       document.getElementById("incomingAlertsList").innerHTML = alerts.map(a => `
         <div class="alert-card">
@@ -1355,6 +1399,9 @@
           <div class="alert-actions">
             <a class="btn btn-danger btn-sm" target="_blank" href="https://www.google.com/maps?q=${a.lat},${a.lng}">Open Map</a>
             <a class="btn btn-dark btn-sm" href="tel:${a.phone}">Call</a>
+            <button class="btn btn-outline btn-sm" onclick="toggleVoiceAlert()">
+              ${voiceMuted ? "🔇 Unmute" : "🔊 Mute"}
+            </button>
           </div>
         </div>`).join("");
     }
