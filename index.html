@@ -1055,7 +1055,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+   import { getFirestore, collection, addDoc, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBtXpd8JuwqifqmODWz10QbjQUXiurwweg",
@@ -1172,7 +1172,35 @@
       document.getElementById("authStep1").style.display = "block";
     };
 
-    window.verifyLoginPin = () => {
+    // --- Helper: Donor Profile ko Firestore mein save/update karne ke liye ---
+    async function syncDonorToFirestore() {
+      if (!db || !profile.phone) return;
+      const docId = profile.phone.replace(/\D/g, "");
+      if (!docId) return;
+
+      const isAvailable = document.getElementById("donorAvailableSwitch")?.checked ?? true;
+      const donorData = {
+        type: "Donor",
+        name: profile.name || "LifeBridge User",
+        phone: profile.phone,
+        email: profile.email || "",
+        blood: profile.blood || "A+",
+        available: isAvailable,
+        services: ["Blood"],
+        sosReady: false,
+        meta: "Live Registered Donor",
+        dist: "Nearby",
+        updatedAt: Date.now()
+      };
+
+      try {
+        await setDoc(doc(db, "donors", docId), donorData, { merge: true });
+      } catch (err) {
+        console.warn("Firestore donor sync failed:", err);
+      }
+    }
+
+    window.verifyLoginPin = async () => {
       const entered = document.getElementById("loginPinInput").value.trim();
       if (entered !== loginPin) {
         window.showToast("Incorrect 6-digit PIN. Try again.");
@@ -1182,7 +1210,8 @@
       localStorage.setItem("lb_profile", JSON.stringify(profile));
       document.getElementById("authScreen").classList.add("hidden");
       loadProfile();
-      window.showToast("Logged in successfully!");
+      await syncDonorToFirestore();
+      window.showToast("Logged in & synced live!");
     };
 
     // --- Patient Details Card ---
@@ -1367,16 +1396,50 @@
     };
 
     // --- Blood Donor Search ---
-    window.searchDonors = () => {
+   window.searchDonors = async () => {
       if (!savedPatient || !savedPatient.name || !savedPatient.hospital) {
         window.showToast("Fill Patient Details first!");
         window.openModal("patientModal");
         return;
       }
-      const container = document.getElementById("homeSearchResults");
-      const matches = directory.filter(d => d.blood === savedPatient.blood || d.blood === "ALL");
-      const mapUrl = `https://www.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}`;
 
+      const container = document.getElementById("homeSearchResults");
+      container.innerHTML = `<p style="font-size:12px;color:var(--muted);text-align:center;padding:12px;">Searching live donors & NGOs...</p>`;
+
+      let liveList = [...registeredOrgs];
+
+      if (db) {
+        try {
+          const donorSnap = await getDocs(collection(db, "donors"));
+          donorSnap.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (d.available !== false) liveList.push(d);
+          });
+
+          const orgSnap = await getDocs(collection(db, "organizations"));
+          orgSnap.forEach((docSnap) => {
+            liveList.push(docSnap.data());
+          });
+        } catch (err) {
+          console.warn("Firestore read failed:", err);
+          window.showToast("Offline/Rules issue: showing saved list.");
+        }
+      }
+
+      const combined = [...liveList, ...defaultDirectory];
+      const seen = new Set();
+      const uniqueList = combined.filter((item) => {
+        const key = (item.phone || "").replace(/\D/g, "") + "_" + item.type;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+
+      const matches = uniqueList.filter(
+        (d) => d.blood === savedPatient.blood || d.blood === "ALL"
+      );
+
+      const mapUrl = `https://www.google.com/maps?q=${currentCoords.lat},${currentCoords.lng}`;
       const waMsg = encodeURIComponent(
         `🩸 URGENT BLOOD REQUIREMENT\nPatient: ${savedPatient.name}\nBlood Group: ${savedPatient.blood}\n` +
         (savedPatient.units ? `Units: ${savedPatient.units}\n` : "") +
@@ -1385,7 +1448,12 @@
         `Location: ${mapUrl}\nContact: ${profile.phone}`
       );
 
-      container.innerHTML = matches.map(d => `
+      if (matches.length === 0) {
+        container.innerHTML = `<p style="font-size:12px;color:var(--muted);text-align:center;padding:10px;">No donors found for ${savedPatient.blood}.</p>`;
+        return;
+      }
+
+      container.innerHTML = matches.map((d) => `
         <div class="donor-card">
           <div class="item-main">
             <div>
@@ -1394,17 +1462,18 @@
               ${d.sosReady ? '<span class="tag tag-green">🚨 SOS Ready</span>' : ''}
             </div>
             <h4>${d.name}</h4>
-            <p>${d.meta ? d.meta + " · " : ""}Approx. ${d.dist}</p>
+            <p>${d.meta ? d.meta + " · " : ""}Approx. ${d.dist || "Nearby"}</p>
             ${d.services && d.services.length ? `<p style="margin-top:2px;"><strong>Services:</strong> ${d.services.join(", ")}</p>` : ""}
             <div class="phone-line">📞 ${d.phone}</div>
           </div>
           <div class="donor-btns">
             <a class="action-pill call-pill" href="tel:${d.phone}">📞 Direct Call</a>
-            <a class="action-pill wa-pill" target="_blank" href="https://wa.me/${d.phone.replace(/\D/g, '')}?text=${waMsg}">💬 WhatsApp Req</a>
+            <a class="action-pill wa-pill" target="_blank" href="https://wa.me/${(d.phone || '').replace(/\D/g, '')}?text=${waMsg}">💬 WhatsApp Req</a>
           </div>
         </div>
       `).join("");
-      window.showToast(`Found ${matches.length} matches for ${savedPatient.blood}`);
+
+      window.showToast(`Found ${matches.length} live matches for ${savedPatient.blood}`);
     };
 
     // --- Contacts ---
@@ -1462,9 +1531,11 @@
       }
     };
 
-    window.toggleDonorStatus = () => {
+   window.toggleDonorStatus = async () => {
       const on = document.getElementById("donorAvailableSwitch").checked;
-      window.showToast(on ? "Donor status: AVAILABLE (ON)" : "Donor status: PAUSED (OFF)");
+      localStorage.setItem("lb_donor_available", on ? "true" : "false");
+      await syncDonorToFirestore();
+      window.showToast(on ? "Donor status: AVAILABLE (ON) & Live" : "Donor status: PAUSED (OFF)");
     };
 
     function renderAlerts() {
@@ -1511,14 +1582,15 @@
       reader.readAsDataURL(file);
     });
 
-    window.saveProfileDirect = () => {
+  window.saveProfileDirect = async () => {
       profile.name = document.getElementById("pName").value.trim();
       profile.phone = document.getElementById("pPhone").value.trim();
       profile.email = document.getElementById("pEmail").value.trim();
       profile.blood = document.getElementById("pBlood").value;
       localStorage.setItem("lb_profile", JSON.stringify(profile));
       updateAvatars();
-      window.showToast("Profile updated!");
+      await syncDonorToFirestore();
+      window.showToast("Profile updated & live in Donor Search!");
     };
 
     window.openInfoModal = (type) => {
@@ -1555,6 +1627,8 @@
     };
 
     // Init
+const savedAvail = localStorage.getItem("lb_donor_available");
+    if (savedAvail === "false") document.getElementById("donorAvailableSwitch").checked = false;
     if (isLoggedIn) document.getElementById("authScreen").classList.add("hidden");
     loadProfile();
     renderPatientCard();
