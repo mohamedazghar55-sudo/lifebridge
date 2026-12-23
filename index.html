@@ -725,6 +725,18 @@
           <button class="btn btn-teal" onclick="addContact()">+ Add to Emergency Circle</button>
           <div id="contactList" class="list-stack"></div>
         </div>
+<div class="card" style="padding:12px 14px;cursor:pointer;" onclick="openInfoModal('helplines')">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:36px;height:36px;border-radius:10px;background:var(--crimson-soft);color:var(--crimson);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🚨</span>
+              <div>
+                <div style="font-size:13.5px;font-weight:700;color:var(--crimson);">India Emergency Helplines</div>
+                <div style="font-size:11px;color:var(--muted);">112, Police, Ambulance, Fire & more (Free)</div>
+              </div>
+            </div>
+            <span style="font-size:20px;font-weight:700;color:var(--muted);">›</span>
+          </div>
+        </div>
       </section>
 
       <!-- TAB 3: ALARMS -->
@@ -1039,7 +1051,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-   import { getFirestore, collection, addDoc, getDocs, doc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, doc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
     const firebaseConfig = {
       apiKey: "AIzaSyBtXpd8JuwqifqmODWz10QbjQUXiurwweg",
       authDomain: "lifebridge-f4023.firebaseapp.com",
@@ -1220,7 +1233,8 @@
       document.getElementById("pinInput").value = "";
       window.openModal("pinModal");
     };
-// --- SOS Voice Alert (Mute/Unmute inside the Notification Card itself) ---
+
+    // --- SOS Voice Alert (Mute/Unmute inside the Notification Card itself) ---
     let voiceMuted = localStorage.getItem("lb_voice_muted") === "true";
 
     window.toggleVoiceAlert = () => {
@@ -1230,7 +1244,7 @@
         window.speechSynthesis.cancel();
       }
       renderAlerts();
-      window.showToast(voiceMuted ? "Voice alert muted" : "Voice alert unmuted");
+      window.showToast(voiceMuted ? "Voice alert muted" : "Voice alert sound ON");
     };
 
     function playSOSVoiceAlert() {
@@ -1263,6 +1277,7 @@
         window.speechSynthesis.speak(msg);
       }
     }
+
     window.confirmCriticalSOS = async () => {
       if (document.getElementById("pinInput").value.trim() !== currentPin) return window.showToast("Incorrect 4-digit PIN.");
       const type = document.getElementById("criticalType").value;
@@ -1275,7 +1290,7 @@
       alerts.unshift(newAlert);
       localStorage.setItem("lb_alerts", JSON.stringify(alerts));
       renderAlerts();
-playSOSVoiceAlert();
+      // Voice is NOT played on the sender's own phone
       if (db) { try { await addDoc(collection(db, "sos_alerts"), newAlert); } catch (e) {} }
       window.closeModal("pinModal");
       window.showToast("Critical SOS sent to Contacts & 10 km radius!");
@@ -1389,7 +1404,8 @@ playSOSVoiceAlert();
       await syncDonorToFirestore();
       window.showToast(on ? "Donor status: AVAILABLE (ON)" : "Donor status: PAUSED (OFF)");
     };
-   function renderAlerts() {
+
+    function renderAlerts() {
       document.getElementById("bellCount").textContent = alerts.length;
       document.getElementById("incomingAlertsList").innerHTML = alerts.map(a => `
         <div class="alert-card">
@@ -1398,8 +1414,11 @@ playSOSVoiceAlert();
           <div class="alert-actions">
             <a class="btn btn-danger btn-sm" target="_blank" href="https://www.google.com/maps?q=${a.lat},${a.lng}">Open Map</a>
             <a class="btn btn-dark btn-sm" href="tel:${a.phone}">Call</a>
-            <button class="btn btn-outline btn-sm" onclick="toggleVoiceAlert()">
-              ${voiceMuted ? "🔇 Unmute" : "🔊 Mute"}
+            <button class="btn btn-outline btn-sm" onclick="toggleVoiceAlert()" style="${voiceMuted ? 'color:#e11d48;border-color:#fda4af;background:#fff1f2;' : 'color:#16a34a;border-color:#86efac;background:#f0fdf4;'}">
+              ${voiceMuted
+                ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg> Muted`
+                : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg> Sound On`
+              }
             </button>
           </div>
         </div>`).join("");
@@ -1438,6 +1457,37 @@ playSOSVoiceAlert();
     };
     window.openInfoModal = (type) => {
       const title = document.getElementById("infoModalTitle"), body = document.getElementById("infoModalBody");
+if (type === "helplines") {
+        title.textContent = "India Emergency Helplines (Free)";
+        const helplines = [
+          { icon: "🆘", name: "National Emergency (All-in-One)", num: "112", desc: "Police, Fire & Ambulance" },
+          { icon: "👮", name: "Police Control Room", num: "100", desc: "24/7 Police Emergency" },
+          { icon: "🚑", name: "Ambulance / Medical", num: "108", desc: "Free Emergency Ambulance" },
+          { icon: "🏥", name: "Health / Medical Helpline", num: "102", desc: "Pregnant Women & Infant Care" },
+          { icon: "🚒", name: "Fire Service", num: "101", desc: "Fire & Rescue" },
+          { icon: "👩", name: "Women Helpline (All India)", num: "181", desc: "Women in Distress" },
+          { icon: "🚨", name: "Women Police Helpline", num: "1091", desc: "Immediate Safety Support" },
+          { icon: "🧒", name: "Child Helpline (Childline)", num: "1098", desc: "Free 24/7 Child Support" },
+          { icon: "🚗", name: "Road Accident Emergency", num: "1073", desc: "National Highway Help" },
+          { icon: "🌪️", name: "Disaster Management", num: "1078", desc: "NDMA / Natural Disasters" },
+          { icon: "💻", name: "Cyber Crime Helpline", num: "1930", desc: "Online Fraud & Crime" },
+          { icon: "🚆", name: "Railway Helpline", num: "139", desc: "Rail Emergency & Security" },
+          { icon: "👴", name: "Senior Citizen Helpline", num: "14567", desc: "Elder Care Support" },
+          { icon: "🧠", name: "Mental Health (Tele-MANAS)", num: "14416", desc: "24/7 Free Counseling" }
+        ];
+        body.innerHTML = helplines.map(h => `
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 10px;background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;margin-bottom:7px;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:20px;line-height:1;">${h.icon}</span>
+              <div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--text);">${h.name}</div>
+                <div style="font-size:10.5px;color:var(--muted);">${h.desc}</div>
+              </div>
+            </div>
+            <a href="tel:${h.num}" style="background:var(--crimson);color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;white-space:nowrap;">📞 ${h.num}</a>
+          </div>
+        `).join("");
+      } else
       if (type === "rules") { title.textContent = "App Rules & Privacy Policy"; body.innerHTML = `<p>1. Use Critical SOS only for genuine emergencies.<br>2. Only the user/patient's exact GPS location is shared during an SOS.<br>3. Donors & NGOs share contact details only.</p>`; }
       else if (type === "about") { title.textContent = "About LifeBridge"; body.innerHTML = `<p><strong>LifeBridge</strong> is an emergency SOS and hyper-local blood donor network connecting users, NGOs, trusts, and local groups within a 10 km radius.</p>`; }
       else if (type === "settings") { title.textContent = "General Settings"; body.innerHTML = `<p>• Radius: <strong>10 km</strong><br>• Firebase: <strong>lifebridge-f4023</strong><br>• Auth: <strong>6-Digit Auto PIN (Testing)</strong></p>`; }
@@ -1447,7 +1497,7 @@ playSOSVoiceAlert();
     window.logoutUser = () => { localStorage.setItem("lb_logged_in", "false"); document.getElementById("authScreen").classList.remove("hidden"); window.backToAuthStep1(); window.showToast("Logged out."); };
     window.deleteAccount = () => { if (confirm("Delete all LifeBridge data from this device?")) { localStorage.clear(); location.reload(); } };
 
-// --- Real-Time Live SOS Listener (Syncs across ALL mobiles) ---
+    // --- Real-Time Live SOS Listener (Plays voice ONLY on OTHER mobiles) ---
     let isFirstAlertLoad = true;
     let knownAlertIds = new Set();
 
@@ -1458,11 +1508,13 @@ playSOSVoiceAlert();
         onSnapshot(q, (snapshot) => {
           const liveAlerts = [];
           let hasNewIncoming = false;
+          const myPhone = (profile.phone || "").replace(/\D/g, "");
 
           snapshot.forEach((docSnap) => {
             const a = docSnap.data();
             liveAlerts.push(a);
-            if (!isFirstAlertLoad && !knownAlertIds.has(a.id)) {
+            const alertPhone = (a.phone || "").replace(/\D/g, "");
+            if (!isFirstAlertLoad && !knownAlertIds.has(a.id) && alertPhone !== myPhone) {
               hasNewIncoming = true;
             }
             knownAlertIds.add(a.id);
@@ -1474,7 +1526,7 @@ playSOSVoiceAlert();
             renderAlerts();
           }
 
-          // Play alarm beep + voice on the OTHER mobile when a NEW SOS arrives
+          // Play alarm beep + voice ONLY on nearby users' phones (not the sender)
           if (hasNewIncoming) {
             playSOSVoiceAlert();
             window.showToast("🚨 NEW CRITICAL SOS RECEIVED!");
@@ -1486,12 +1538,13 @@ playSOSVoiceAlert();
         console.warn("Live SOS listener error:", err);
       }
     }
+
     // Init
     const savedAvail = localStorage.getItem("lb_donor_available");
     if (savedAvail === "false") document.getElementById("donorAvailableSwitch").checked = false;
     if (isLoggedIn) document.getElementById("authScreen").classList.add("hidden");
     loadProfile(); renderPatientCard(); renderContacts(); renderAlerts(); fetchBackgroundGPS();
-startLiveSOSListener();
+    startLiveSOSListener();
   </script>
 </body>
 </html>
