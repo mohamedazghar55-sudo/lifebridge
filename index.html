@@ -1039,8 +1039,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
+   import { getFirestore, collection, addDoc, getDocs, doc, setDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     const firebaseConfig = {
       apiKey: "AIzaSyBtXpd8JuwqifqmODWz10QbjQUXiurwweg",
       authDomain: "lifebridge-f4023.firebaseapp.com",
@@ -1448,11 +1447,51 @@ playSOSVoiceAlert();
     window.logoutUser = () => { localStorage.setItem("lb_logged_in", "false"); document.getElementById("authScreen").classList.remove("hidden"); window.backToAuthStep1(); window.showToast("Logged out."); };
     window.deleteAccount = () => { if (confirm("Delete all LifeBridge data from this device?")) { localStorage.clear(); location.reload(); } };
 
+// --- Real-Time Live SOS Listener (Syncs across ALL mobiles) ---
+    let isFirstAlertLoad = true;
+    let knownAlertIds = new Set();
+
+    function startLiveSOSListener() {
+      if (!db) return;
+      try {
+        const q = query(collection(db, "sos_alerts"), orderBy("id", "desc"));
+        onSnapshot(q, (snapshot) => {
+          const liveAlerts = [];
+          let hasNewIncoming = false;
+
+          snapshot.forEach((docSnap) => {
+            const a = docSnap.data();
+            liveAlerts.push(a);
+            if (!isFirstAlertLoad && !knownAlertIds.has(a.id)) {
+              hasNewIncoming = true;
+            }
+            knownAlertIds.add(a.id);
+          });
+
+          if (liveAlerts.length > 0) {
+            alerts = liveAlerts;
+            localStorage.setItem("lb_alerts", JSON.stringify(alerts));
+            renderAlerts();
+          }
+
+          // Play alarm beep + voice on the OTHER mobile when a NEW SOS arrives
+          if (hasNewIncoming) {
+            playSOSVoiceAlert();
+            window.showToast("🚨 NEW CRITICAL SOS RECEIVED!");
+          }
+
+          isFirstAlertLoad = false;
+        });
+      } catch (err) {
+        console.warn("Live SOS listener error:", err);
+      }
+    }
     // Init
     const savedAvail = localStorage.getItem("lb_donor_available");
     if (savedAvail === "false") document.getElementById("donorAvailableSwitch").checked = false;
     if (isLoggedIn) document.getElementById("authScreen").classList.add("hidden");
     loadProfile(); renderPatientCard(); renderContacts(); renderAlerts(); fetchBackgroundGPS();
+startLiveSOSListener();
   </script>
 </body>
 </html>
